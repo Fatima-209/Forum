@@ -18,17 +18,13 @@ func main() {
 	if err != nil {
 		log.Fatal("Failed to enable foreign keys:", err)
 	}
-
-	// Step 3: Check if DB is empty (or just run schema.sql unconditionally)
 	schema, err := os.ReadFile("./db/schema.sql")
 	if err != nil {
 		log.Fatal("Failed to read schema.sql:", err)
 	}
-
 	_, err = db.Exec(string(schema))
 	if err != nil {
 		log.Fatal("Failed to execute schema:", err)
 	}
-
 	fmt.Println("Database initialized successfully.")
 }
