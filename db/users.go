@@ -5,7 +5,7 @@ import (
 	"log"
 )
 
-func ListUsers(db *sql.DB) error{
+func ListUsers(db *sql.DB) error {
 	rows, err := db.Query("SELECT user_id, email, username FROM user")
 	if err != nil {
 		log.Fatal(err)
@@ -23,8 +23,8 @@ func ListUsers(db *sql.DB) error{
 	}
 	return rows.Err()
 }
-func AddUser(dbConn *sql.DB, email, username, passwordHash string) error{
-    stmt, err := dbConn.Prepare("INSERT INTO user(email, username, password_hash) VALUES (?, ?, ?)")
+func AddUser(dbConn *sql.DB, email, username, passwordHash string) error {
+	stmt, err := dbConn.Prepare("INSERT INTO user(email, username, password_hash) VALUES (?, ?, ?)")
 	if err != nil {
 		return err
 	}
@@ -43,3 +43,9 @@ func AddUser(dbConn *sql.DB, email, username, passwordHash string) error{
 	return nil
 }
 
+func EmailExists(db *sql.DB, email string) (bool, error) {
+	var exists bool
+	query := "SELECT EXISTS(SELECT 1 FROM user WHERE email = ?)"
+	err := db.QueryRow(query, email).Scan(&exists)
+	return exists, err
+}
