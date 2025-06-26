@@ -14,10 +14,24 @@ func main() {
 	if err != nil {
 		log.Fatal("Failed to initialize database:", err)
 	}
-	
-	 defer dbConn.Close()
+	defer dbConn.Close()
 
-    http.HandleFunc("/register", handlers.RegisterHandler(dbConn))
-    log.Println("Server running at http://localhost:8080/")
-    http.ListenAndServe(":8080", nil)
+	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+
+	// Prevent 404 in browser console for /favicon.ico
+	http.HandleFunc("/favicon.ico", func(w http.ResponseWriter, r *http.Request) {
+		http.NotFound(w, r)
+	})
+
+	// Landing page page handler
+	http.HandleFunc("/", handlers.IndexHandler)
+
+	// Authentication routes
+	http.HandleFunc("/register", handlers.RegisterHandler(dbConn))
+	http.HandleFunc("/login", handlers.LoginHandler(dbConn))
+	http.HandleFunc("/logout", handlers.LogoutHandler(dbConn))
+	http.HandleFunc("/home", handlers.HomeHandler)
+
+	log.Println("Server running at http://localhost:8080/")
+	log.Fatal(http.ListenAndServe(":8080", nil))
 }

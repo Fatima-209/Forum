@@ -1,0 +1,54 @@
+{{ define "styles" }}
+<link rel="stylesheet" href="/static/css/login.css">
+{{ end }}
+
+{{ define "content" }}
+<div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+</div>
+
+<div class="auth-container">
+    <div class="logo-section">
+        <div class="logo"></div>
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="auth-subtitle">Sign in to continue your journey with our community</p>
+    </div>
+
+    <div class="welcome-message">
+        <div class="welcome-title">Join the Conversation</div>
+        <div class="welcome-text">Connect with thousands of members sharing ideas and experiences</div>
+        <div class="stats-grid">
+            <div class="stat-item"><div class="stat-number">12K+</div><div class="stat-label">Members</div></div>
+            <div class="stat-item"><div class="stat-number">45K+</div><div class="stat-label">Posts</div></div>
+            <div class="stat-item"><div class="stat-number">89K+</div><div class="stat-label">Comments</div></div>
+        </div>
+    </div>
+
+    <form action="/login" method="POST">
+        <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email address" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password" required>
+        </div>
+
+        <div class="form-options">
+            <div class="checkbox-group">
+                <input type="checkbox" id="remember" name="remember" class="checkbox">
+                <label for="remember" class="checkbox-label">Remember me</label>
+            </div>
+            <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="submit-btn">Sign In to Forum</button>
+    </form>
+
+    <div class="divider"><span class="divider-text">New to our community?</span></div>
+    <div class="auth-link">Don't have an account? <a href="/register">Create one now</a></div>
+</div>
+{{ end }}

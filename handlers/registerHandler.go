@@ -10,22 +10,35 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
-// w sends back to the browser
-// r contains information about the upcoming request
 func RegisterHandler(dbConn *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodGet {
-			temp, err := template.ParseFiles("templates\register.html")
+			tmpl, err := template.ParseFiles(
+				"templates/layouts/base.html",
+				"templates/auth/register.html",
+			)
 			if err != nil {
-				http.Error(w, "Bad Request", http.StatusBadRequest)
+				log.Println("Template parse error:", err)
+				http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 				return
 			}
-			temp.Execute(w, nil)
+
+			data := struct {
+				Title string
+			}{
+				Title: "Join Our Forum - Create Account",
+			}
+
+			err = tmpl.ExecuteTemplate(w, "base", data)
+			if err != nil {
+				log.Println("Template execution error:", err)
+				http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+			}
 			return
 		}
+
 		if r.Method == http.MethodPost {
-			err := r.ParseForm()
-			if err != nil {
+			if err := r.ParseForm(); err != nil {
 				http.Error(w, "Bad Request", http.StatusBadRequest)
 				return
 			}
@@ -63,5 +76,8 @@ func RegisterHandler(dbConn *sql.DB) http.HandlerFunc {
 			http.Redirect(w, r, "/login", http.StatusSeeOther)
 			return
 		}
+
+		// Handle other methods
+		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 	}
 }

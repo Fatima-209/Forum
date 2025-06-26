@@ -1,0 +1,104 @@
+{{ define "styles" }}
+<link rel="stylesheet" href="/static/css/register.css">
+{{ end }}
+
+{{ define "content" }}
+<div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+</div>
+
+<div class="auth-container">
+    <div class="logo-section">
+        <div class="logo"></div>
+        <h1 class="auth-title">Join Our Community</h1>
+        <p class="auth-subtitle">Create your account and start connecting with amazing people</p>
+    </div>
+
+    <form action="/register" method="POST">
+        <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                class="form-input" 
+                placeholder="Enter your email address"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="username" class="form-label">Username</label>
+            <input 
+                type="text" 
+                id="username" 
+                name="username" 
+                class="form-input" 
+                placeholder="Choose a unique username"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                class="form-input" 
+                placeholder="Create a strong password"
+                required
+            >
+            <div class="password-strength">
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+                <div class="strength-bar active"></div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="confirm-password" class="form-label">Confirm Password</label>
+            <input 
+                type="password" 
+                id="confirm-password" 
+                name="confirm_password" 
+                class="form-input" 
+                placeholder="Confirm your password"
+                required
+            >
+        </div>
+
+        <button type="submit" class="submit-btn">Create My Account</button>
+    </form>
+
+    <div class="divider">
+        <span class="divider-text">What you'll get</span>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-item">
+            <div class="feature-icon">💬</div>
+            <div class="feature-text">Join discussions</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">❤️</div>
+            <div class="feature-text">Like & share posts</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🏷️</div>
+            <div class="feature-text">Filter by categories</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">✨</div>
+            <div class="feature-text">Create content</div>
+        </div>
+    </div>
+
+    <div class="auth-link">
+        Already have an account? <a href="/login">Sign in here</a>
+    </div>
+</div>
+{{ end }}

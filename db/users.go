@@ -2,6 +2,7 @@ package db
 
 import (
 	"database/sql"
+	"fmt"
 	"log"
 )
 
@@ -23,23 +24,27 @@ func ListUsers(db *sql.DB) error {
 	}
 	return rows.Err()
 }
+
 func AddUser(dbConn *sql.DB, email, username, passwordHash string) error {
-	stmt, err := dbConn.Prepare("INSERT INTO user(email, username, password_hash) VALUES (?, ?, ?)")
+	query := `INSERT INTO user (email, username, password_hash) VALUES (?, ?, ?)`
+
+	stmt, err := dbConn.Prepare(query)
 	if err != nil {
-		return err
+		return fmt.Errorf("failed to prepare statement: %w", err)
 	}
 	defer stmt.Close()
 
-	res, err := stmt.Exec(email, username, passwordHash)
+	result, err := stmt.Exec(email, username, passwordHash)
 	if err != nil {
-		return err
+		return fmt.Errorf("failed to execute insert: %w", err)
 	}
 
-	id, err := res.LastInsertId()
+	id, err := result.LastInsertId()
 	if err != nil {
-		return err
+		return fmt.Errorf("failed to retrieve last insert ID: %w", err)
 	}
-	log.Printf("Inserted user with ID: %d", id)
+
+	log.Printf("✅ Inserted user successfully with ID: %d", id)
 	return nil
 }
 
@@ -48,4 +53,15 @@ func EmailExists(db *sql.DB, email string) (bool, error) {
 	query := "SELECT EXISTS(SELECT 1 FROM user WHERE email = ?)"
 	err := db.QueryRow(query, email).Scan(&exists)
 	return exists, err
+}
+
+// GetUserByEmail retrieves a user by email
+func GetUserByEmail(db *sql.DB, email string) (*User, error) {
+	var user User
+	query := "SELECT user_id, email, username, password_hash FROM user WHERE email = ?"
+	err := db.QueryRow(query, email).Scan(&user.ID, &user.Email, &user.Username, &user.PasswordHash)
+	if err != nil {
+		return nil, err
+	}
+	return &user, nil
 }

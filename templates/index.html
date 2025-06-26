@@ -1,0 +1,257 @@
+{{ define "styles" }}
+<link rel="stylesheet" href="/static/css/index.css">
+{{ end }}
+
+{{ define "content" }}
+
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon"></div>
+                    <span class="logo-text">Community Forum</span>
+                </a>
+                <nav class="nav-buttons">
+                    <a href="/login" class="btn btn-primary">🔑 Sign In</a>
+                    <a href="/register" class="btn btn-secondary">✨ Join Now</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">Connect, Share, Discover</h1>
+                <p class="hero-subtitle">
+                    Join our vibrant community where ideas flourish, knowledge is shared, and meaningful connections are made every day.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">12K+</div>
+                        <div class="stat-label">Active Members</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">45K+</div>
+                        <div class="stat-label">Posts Created</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">89K+</div>
+                        <div class="stat-label">Comments Shared</div>
+                    </div>
+                </div>
+
+                <div class="hero-cta">
+                    <a href="/register" class="btn btn-secondary btn-large">🚀 Get Started Free</a>
+                    <a href="#categories" class="btn btn-primary btn-large">🔍 Explore Topics</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="main-content">
+            <div class="content-wrapper">
+                <h2 class="section-title" id="categories">Popular Categories</h2>
+                
+                <div class="categories-grid">
+                    <div class="category-card">
+                        <div class="category-icon">💻</div>
+                        <h3 class="category-title">Technology</h3>
+                        <p class="category-description">Discuss the latest in tech, programming, AI, and digital innovation</p>
+                        <div class="category-stats">
+                            <span>2.3K posts</span>
+                            <span>15K comments</span>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-icon">🎨</div>
+                        <h3 class="category-title">Creative Arts</h3>
+                        <p class="category-description">Share your artwork, photography, music, and creative projects</p>
+                        <div class="category-stats">
+                            <span>1.8K posts</span>
+                            <span>12K comments</span>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-icon">🌱</div>
+                        <h3 class="category-title">Lifestyle</h3>
+                        <p class="category-description">Health, wellness, travel, food, and everyday life discussions</p>
+                        <div class="category-stats">
+                            <span>3.1K posts</span>
+                            <span>18K comments</span>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-icon">🎓</div>
+                        <h3 class="category-title">Education</h3>
+                        <p class="category-description">Learning resources, study tips, and academic discussions</p>
+                        <div class="category-stats">
+                            <span>1.5K posts</span>
+                            <span>9K comments</span>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-icon">🎮</div>
+                        <h3 class="category-title">Gaming</h3>
+                        <p class="category-description">Game reviews, strategies, esports, and gaming community</p>
+                        <div class="category-stats">
+                            <span>2.7K posts</span>
+                            <span>21K comments</span>
+                        </div>
+                    </div>
+
+                    <div class="category-card">
+                        <div class="category-icon">💼</div>
+                        <h3 class="category-title">Business</h3>
+                        <p class="category-description">Entrepreneurship, career advice, and professional development</p>
+                        <div class="category-stats">
+                            <span>1.2K posts</span>
+                            <span>7K comments</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="posts-section">
+                    <h2 class="section-title">Recent Discussions</h2>
+                    
+                    <div class="posts-grid">
+                        <article class="post-card">
+                            <div class="post-header">
+                                <div class="post-author">
+                                    <div class="author-avatar">A</div>
+                                    <div class="author-info">
+                                        <h4>Alex Chen</h4>
+                                        <span>2 hours ago</span>
+                                    </div>
+                                </div>
+                                <span class="post-category">Technology</span>
+                            </div>
+                            <h3 class="post-title">The Future of AI in Web Development</h3>
+                            <p class="post-excerpt">
+                                Exploring how artificial intelligence is revolutionizing the way we build websites and applications. From automated code generation to intelligent design systems...
+                            </p>
+                            <div class="post-footer">
+                                <div class="post-stats">
+                                    <span class="post-stat">👍 24 likes</span>
+                                    <span class="post-stat">💬 12 replies</span>
+                                    <span class="post-stat">👁️ 156 views</span>
+                                </div>
+                                <a href="unauthorized.html" class="read-more">Read More →</a>
+                            </div>
+                        </article>
+
+                        <article class="post-card">
+                            <div class="post-header">
+                                <div class="post-author">
+                                    <div class="author-avatar">S</div>
+                                    <div class="author-info">
+                                        <h4>Sarah Johnson</h4>
+                                        <span>4 hours ago</span>
+                                    </div>
+                                </div>
+                                <span class="post-category">Creative Arts</span>
+                            </div>
+                            <h3 class="post-title">Digital Art Techniques for Beginners</h3>
+                            <p class="post-excerpt">
+                                A comprehensive guide to getting started with digital art. Learn about essential tools, basic techniques, and how to develop your unique artistic style...
+                            </p>
+                            <div class="post-footer">
+                                <div class="post-stats">
+                                    <span class="post-stat">👍 18 likes</span>
+                                    <span class="post-stat">💬 8 replies</span>
+                                    <span class="post-stat">👁️ 89 views</span>
+                                </div>
+                                <a href="unauthorized.html" class="read-more">Read More →</a>
+                            </div>
+                        </article>
+
+                        <article class="post-card">
+                            <div class="post-header">
+                                <div class="post-author">
+                                    <div class="author-avatar">M</div>
+                                    <div class="author-info">
+                                        <h4>Mike Rodriguez</h4>
+                                        <span>6 hours ago</span>
+                                    </div>
+                                </div>
+                                <span class="post-category">Lifestyle</span>
+                            </div>
+                            <h3 class="post-title">Sustainable Living: Small Changes, Big Impact</h3>
+                            <p class="post-excerpt">
+                                Discover simple yet effective ways to reduce your environmental footprint. From eco-friendly products to sustainable habits that make a real difference...
+                            </p>
+                            <div class="post-footer">
+                                <div class="post-stats">
+                                    <span class="post-stat">👍 31 likes</span>
+                                    <span class="post-stat">💬 15 replies</span>
+                                    <span class="post-stat">👁️ 203 views</span>
+                                </div>
+                                <a href="unauthorized.html" class="read-more">Read More →</a>
+                            </div>
+                        </article>
+
+                        <article class="post-card">
+                            <div class="post-header">
+                                <div class="post-author">
+                                    <div class="author-avatar">E</div>
+                                    <div class="author-info">
+                                        <h4>Emma Wilson</h4>
+                                        <span>8 hours ago</span>
+                                    </div>
+                                </div>
+                                <span class="post-category">Education</span>
+                            </div>
+                            <h3 class="post-title">Effective Study Strategies for Online Learning</h3>
+                            <p class="post-excerpt">
+                                Master the art of online learning with proven study techniques. Tips for staying focused, managing time effectively, and maximizing retention...
+                            </p>
+                            <div class="post-footer">
+                                <div class="post-stats">
+                                    <span class="post-stat">👍 27 likes</span>
+                                    <span class="post-stat">💬 19 replies</span>
+                                    <span class="post-stat">👁️ 145 views</span>
+                                </div>
+                                <a href="unauthorized.html" class="read-more">Read More →</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Community Forum</h3>
+                    <p>A place where knowledge meets community. Connect with like-minded individuals, share your expertise, and discover new perspectives in a welcoming environment.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#categories">Categories</a></p>
+                    <p><a href="/register">Join Community</a></p>
+                    <p><a href="/login">Member Login</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Community Guidelines</h3>
+                    <p>We believe in respectful discourse and meaningful connections. Our community thrives on diversity of thought and mutual respect.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Community Forum. Built with passion for connecting minds.</p>
+            </div>
+        </div>
+    </footer>
+{{ end }}
