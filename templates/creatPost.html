@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Post</title>
+</head>
+<body>
+  <h1>Create New Post</h1>
+  <form action="/submit-post" method="POST">
+    <label>Title: <input type="text" name="title" required></label><br><br>
+    <label>Content:<br>
+      <textarea name="content" rows="6" cols="60" required></textarea>
+    </label><br><br>
+    <label>Categories:<br>
+      <select name="categories" multiple>
+        <option value="1">General</option>
+        <option value="2">News</option>
+        <option value="3">Tech</option>
+      </select>
+    </label><br><br>
+    <input type="submit" value="Post">
+  </form>
+</body>
+</html>

@@ -16,7 +16,8 @@ func main() {
 	}
 	
 	 defer dbConn.Close()
-
+	http.HandleFunc("/create-post", handlers.CreatePostFormHandler(dbConn)) // GET: Show form
+	http.HandleFunc("/submit-post", handlers.CreatePostSubmitHandler(dbConn)) // POST: Submit form
     http.HandleFunc("/register", handlers.RegisterHandler(dbConn))
     log.Println("Server running at http://localhost:8080/")
     http.ListenAndServe(":8080", nil)
