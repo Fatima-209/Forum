@@ -30,7 +30,6 @@ func main() {
 	http.HandleFunc("/register", handlers.RegisterHandler(dbConn))
 	http.HandleFunc("/login", handlers.LoginHandler(dbConn))
 	http.HandleFunc("/logout", handlers.LogoutHandler(dbConn))
-	http.HandleFunc("/home", handlers.HomeHandler)
 
 	log.Println("Server running at http://localhost:8080/")
 	log.Fatal(http.ListenAndServe(":8080", nil))
