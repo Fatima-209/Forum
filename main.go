@@ -24,11 +24,11 @@ func main() {
 	})
 
 	// Landing page page handler
-	http.HandleFunc("/", handlers.IndexHandler)
+	http.HandleFunc("/", handlers.LoginHandler(dbConn))
 
 	// Authentication routes
 	http.HandleFunc("/register", handlers.RegisterHandler(dbConn))
-	http.HandleFunc("/login", handlers.LoginHandler(dbConn))
+	// http.HandleFunc("/login", handlers.LoginHandler(dbConn))
 	http.HandleFunc("/logout", handlers.LogoutHandler(dbConn))
 
 	log.Println("Server running at http://localhost:8080/")
