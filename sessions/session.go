@@ -2,6 +2,7 @@ package sessions
 
 import (
 	"database/sql"
+	"net/http"
 	"time"
 
 	"github.com/google/uuid"
@@ -36,7 +37,7 @@ func GetUserIDBySession(db *sql.DB, sessionID string) (int, error) {
 	}
 
 	if time.Now().After(expiresAt) {
-		// Session expired; delete it
+		// Session expired; delete it from DB
 		_ = DeleteSession(db, sessionID)
 		return 0, sql.ErrNoRows
 	}
@@ -44,8 +45,21 @@ func GetUserIDBySession(db *sql.DB, sessionID string) (int, error) {
 	return userID, nil
 }
 
-// DeleteSession removes a session from the database (used in logout)
+// DeleteSession removes a session from the database (used in logout or expiry)
 func DeleteSession(db *sql.DB, sessionID string) error {
 	_, err := db.Exec("DELETE FROM sessions WHERE session_id = ?", sessionID)
 	return err
+}
+
+// IsAuthenticated extracts and validates a session cookie, returning userID if authenticated
+func IsAuthenticated(db *sql.DB, r *http.Request) (int, bool) {
+	cookie, err := r.Cookie("session")
+	if err != nil || cookie.Value == "" {
+		return 0, false
+	}
+	userID, err := GetUserIDBySession(db, cookie.Value)
+	if err != nil {
+		return 0, false
+	}
+	return userID, true
 }

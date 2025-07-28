@@ -17,6 +17,13 @@
     </div>
 
     <form action="/register" method="POST">
+
+        {{ if .ErrorText }}
+        <div class="form-error">
+            {{ .ErrorText }}
+        </div>
+        {{ end }}
+
         <div class="form-group">
             <label for="email" class="form-label">Email Address</label>
             <input 

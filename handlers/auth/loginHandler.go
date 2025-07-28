@@ -3,6 +3,7 @@ package handlers
 import (
 	"database/sql"
 	"go-forum/db"
+	"go-forum/handlers/utils"
 	"go-forum/sessions"
 	"html/template"
 	"log"
@@ -23,7 +24,7 @@ func LoginHandler(dbConn *sql.DB) http.HandlerFunc {
 			)
 			if err != nil {
 				log.Printf("Template parse error: %v", err)
-				RenderError(w, http.StatusInternalServerError)
+				utils.RenderError(w, http.StatusInternalServerError)
 				return
 			}
 
@@ -32,14 +33,14 @@ func LoginHandler(dbConn *sql.DB) http.HandlerFunc {
 			})
 			if err != nil {
 				log.Printf("Template execution error: %v", err)
-				RenderError(w, http.StatusInternalServerError)
+				utils.RenderError(w, http.StatusInternalServerError)
 			}
 			return
 
 		case http.MethodPost:
 			if err := r.ParseForm(); err != nil {
 				log.Printf("Form parse error: %v", err)
-				RenderError(w, http.StatusBadRequest)
+				utils.RenderError(w, http.StatusBadRequest)
 				return
 			}
 
@@ -47,32 +48,32 @@ func LoginHandler(dbConn *sql.DB) http.HandlerFunc {
 			password := strings.TrimSpace(r.FormValue("password"))
 
 			if email == "" || password == "" {
-				RenderError(w, http.StatusUnauthorized)
+				utils.RenderError(w, http.StatusUnauthorized)
 				return
 			}
 
-			if !emailRegex.MatchString(email) {
-				RenderError(w, http.StatusUnauthorized)
+			if !utils.EmailRegex.MatchString(email) {
+				utils.RenderError(w, http.StatusUnauthorized)
 				return
 			}
 
 			user, err := db.GetUserByEmail(dbConn, email)
 			if err != nil {
 				log.Printf("User not found: %s - %v", email, err)
-				RenderError(w, http.StatusUnauthorized)
+				utils.RenderError(w, http.StatusUnauthorized)
 				return
 			}
 
 			if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(password)); err != nil {
 				log.Printf("Invalid password for user: %s", email)
-				RenderError(w, http.StatusUnauthorized)
+				utils.RenderError(w, http.StatusUnauthorized)
 				return
 			}
 
 			sessionID, err := sessions.CreateSession(dbConn, user.ID)
 			if err != nil {
 				log.Printf("Session creation failed for user: %s - %v", email, err)
-				RenderError(w, http.StatusInternalServerError)
+				utils.RenderError(w, http.StatusInternalServerError)
 				return
 			}
 
@@ -86,10 +87,10 @@ func LoginHandler(dbConn *sql.DB) http.HandlerFunc {
 			})
 
 			log.Printf("[✅ LOGIN] User logged in: %s", email)
-			http.Redirect(w, r, "/home", http.StatusSeeOther)
+			http.Redirect(w, r, "/", http.StatusSeeOther)
 
 		default:
-			RenderError(w, http.StatusMethodNotAllowed)
+			utils.RenderError(w, http.StatusMethodNotAllowed)
 		}
 	}
 }

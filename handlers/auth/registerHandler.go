@@ -3,16 +3,14 @@ package handlers
 import (
 	"database/sql"
 	"go-forum/db"
+	"go-forum/handlers/utils"
 	"html/template"
 	"log"
 	"net/http"
-	"regexp"
 	"strings"
 
 	"golang.org/x/crypto/bcrypt"
 )
-
-var emailRegex = regexp.MustCompile(`^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$`)
 
 func RegisterHandler(dbConn *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
@@ -23,26 +21,45 @@ func RegisterHandler(dbConn *sql.DB) http.HandlerFunc {
 			)
 			if err != nil {
 				log.Println("Template parse error:", err)
-				RenderError(w, http.StatusInternalServerError)
+				utils.RenderError(w, http.StatusInternalServerError)
 				return
 			}
 
+			// Check for error from query string
+			errorParam := r.URL.Query().Get("error")
+			var errorMsg string
+
+			switch errorParam {
+			case "exists":
+				errorMsg = "Email is already registered"
+			case "invalid":
+				errorMsg = "Invalid form submission"
+			case "shortpass":
+				errorMsg = "Password must be at least 6 characters"
+			case "email":
+				errorMsg = "Invalid email format"
+			case "empty":
+				errorMsg = "All fields are required"
+			}
+
 			data := struct {
-				Title string
+				Title     string
+				ErrorText string
 			}{
-				Title: "Join Our Forum - Create Account",
+				Title:     "Join Our Forum - Create Account",
+				ErrorText: errorMsg,
 			}
 
 			if err := tmpl.ExecuteTemplate(w, "base", data); err != nil {
 				log.Println("Template execution error:", err)
-				RenderError(w, http.StatusInternalServerError)
+				utils.RenderError(w, http.StatusInternalServerError)
 			}
 			return
 		}
 
 		if r.Method == http.MethodPost {
 			if err := r.ParseForm(); err != nil {
-				RenderError(w, http.StatusBadRequest)
+				http.Redirect(w, r, "/register?error=invalid", http.StatusSeeOther)
 				return
 			}
 
@@ -51,39 +68,39 @@ func RegisterHandler(dbConn *sql.DB) http.HandlerFunc {
 			password := strings.TrimSpace(r.FormValue("password"))
 
 			if email == "" || username == "" || password == "" {
-				RenderError(w, http.StatusBadRequest)
+				http.Redirect(w, r, "/register?error=empty", http.StatusSeeOther)
 				return
 			}
 
-			if !emailRegex.MatchString(email) {
-				RenderError(w, http.StatusUnauthorized)
+			if !utils.EmailRegex.MatchString(email) {
+				http.Redirect(w, r, "/register?error=email", http.StatusSeeOther)
 				return
 			}
 
 			if len(password) < 6 {
-				RenderError(w, http.StatusBadRequest)
+				http.Redirect(w, r, "/register?error=shortpass", http.StatusSeeOther)
 				return
 			}
 
 			exists, err := db.EmailExists(dbConn, email)
 			if err != nil {
-				RenderError(w, http.StatusInternalServerError)
+				utils.RenderError(w, http.StatusInternalServerError)
 				return
 			}
 			if exists {
-				http.Error(w, "Email already registered", http.StatusConflict)
+				http.Redirect(w, r, "/register?error=exists", http.StatusSeeOther)
 				return
 			}
 
 			hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
 			if err != nil {
-				RenderError(w, http.StatusInternalServerError)
+				utils.RenderError(w, http.StatusInternalServerError)
 				return
 			}
 
 			err = db.AddUser(dbConn, email, username, string(hashedPassword))
 			if err != nil {
-				RenderError(w, http.StatusInternalServerError)
+				utils.RenderError(w, http.StatusInternalServerError)
 				return
 			}
 
@@ -92,6 +109,6 @@ func RegisterHandler(dbConn *sql.DB) http.HandlerFunc {
 			return
 		}
 
-		RenderError(w, http.StatusMethodNotAllowed)
+		utils.RenderError(w, http.StatusMethodNotAllowed)
 	}
 }

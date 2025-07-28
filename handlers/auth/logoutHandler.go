@@ -15,7 +15,7 @@ func LogoutHandler(db *sql.DB) http.HandlerFunc {
 			return
 		}
 
-		// Delete the session from the DB
+		// Delete the session from the DB (non-fatal if it fails)
 		_ = sessions.DeleteSession(db, cookie.Value)
 
 		// Clear the cookie from the browser
@@ -23,10 +23,12 @@ func LogoutHandler(db *sql.DB) http.HandlerFunc {
 			Name:     "session",
 			Value:    "",
 			Path:     "/",
-			MaxAge:   -1,
+			MaxAge:   -1, // Invalidate immediately
 			HttpOnly: true,
+			SameSite: http.SameSiteLaxMode,
 		})
 
+		// Redirect to home
 		http.Redirect(w, r, "/", http.StatusSeeOther)
 	}
 }

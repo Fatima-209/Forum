@@ -6,8 +6,6 @@ import (
 	"net/http"
 )
 
-
-
 func CreatePostSubmitHandler(db *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
@@ -58,8 +56,6 @@ func CreatePostSubmitHandler(db *sql.DB) http.HandlerFunc {
 		http.Redirect(w, r, "/", http.StatusSeeOther)
 	}
 }
-
-
 
 func CreatePostFormHandler(db *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {

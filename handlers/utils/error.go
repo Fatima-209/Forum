@@ -1,11 +1,13 @@
-package handlers
+package utils
 
 import (
 	"html/template"
+	"log"
 	"net/http"
 	"path/filepath"
 )
 
+// RenderError renders a friendly error page based on HTTP status code.
 func RenderError(w http.ResponseWriter, status int) {
 	w.WriteHeader(status)
 
@@ -28,9 +30,13 @@ func RenderError(w http.ResponseWriter, status int) {
 		filepath.Join(tmplPath, file),
 	)
 	if err != nil {
+		log.Printf("Failed to parse error template: %v", err)
 		http.Error(w, "Something went wrong", http.StatusInternalServerError)
 		return
 	}
 
-	tmpl.ExecuteTemplate(w, "base", nil)
+	if err := tmpl.ExecuteTemplate(w, "base", nil); err != nil {
+		log.Printf("Failed to render error page: %v", err)
+		http.Error(w, "Failed to render error page", http.StatusInternalServerError)
+	}
 }
