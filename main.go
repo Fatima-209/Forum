@@ -2,7 +2,8 @@ package main
 
 import (
 	"go-forum/db"
-	handlers "go-forum/handlers/auth"
+	authHandlers "go-forum/handlers/auth"
+	postHandlers "go-forum/handlers/posts"
 	"log"
 	"net/http"
 
@@ -10,28 +11,43 @@ import (
 )
 
 func main() {
+	// Initialize DB connection
 	dbConn, err := db.InitDB()
 	if err != nil {
-		log.Fatal("Failed to initialize database:", err)
+		log.Fatal("❌ Failed to initialize database:", err)
 	}
 	defer dbConn.Close()
-	http.HandleFunc("/create-post", handlers.CreatePostFormHandler(dbConn))   // GET: Show form
-	http.HandleFunc("/submit-post", handlers.CreatePostSubmitHandler(dbConn)) // POST: Submit form
+
+	// =====================
+	//  Auth Routes
+	// =====================
+	http.HandleFunc("/", authHandlers.LoginHandler(dbConn))            // Login page
+	http.HandleFunc("/register", authHandlers.RegisterHandler(dbConn)) // Registration form
+	http.HandleFunc("/logout", authHandlers.LogoutHandler(dbConn))     // Logout handler
+
+	// =====================
+	//  Post Creation
+	// =====================
+	http.HandleFunc("/create-post", postHandlers.CreatePostFormHandler(dbConn))   // GET: form
+	http.HandleFunc("/submit-post", postHandlers.CreatePostSubmitHandler(dbConn)) // POST: form submit
+
+	// =====================
+	//  Post Viewing & Listing
+	// =====================
+	http.HandleFunc("/posts", postHandlers.HomeHandler(dbConn))                 // GET: all posts
+	http.HandleFunc("/post", postHandlers.ViewPostHandler(dbConn))              // GET: single post
+	http.HandleFunc("/post/comment", postHandlers.CreateCommentHandler(dbConn)) // POST: add comment
+
+	// =====================
+	// Static Files
+	// =====================
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
-	// Prevent 404 in browser console for /favicon.ico
+	// Prevent 404 error for /favicon.ico
 	http.HandleFunc("/favicon.ico", func(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 	})
 
-	// Landing page page handler
-	http.HandleFunc("/", handlers.LoginHandler(dbConn))
-
-	// Authentication routes
-	http.HandleFunc("/register", handlers.RegisterHandler(dbConn))
-	// http.HandleFunc("/login", handlers.LoginHandler(dbConn))
-	http.HandleFunc("/logout", handlers.LogoutHandler(dbConn))
-
-	log.Println("Server running at http://localhost:8080/")
+	log.Println("🚀 Server running at http://localhost:8080/")
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
