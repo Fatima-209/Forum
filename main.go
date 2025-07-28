@@ -2,7 +2,7 @@ package main
 
 import (
 	"go-forum/db"
-	"go-forum/handlers"
+	handlers "go-forum/handlers/auth"
 	"log"
 	"net/http"
 

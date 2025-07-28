@@ -20,10 +20,11 @@ func LogoutHandler(db *sql.DB) http.HandlerFunc {
 
 		// Clear the cookie from the browser
 		http.SetCookie(w, &http.Cookie{
-			Name:   "session",
-			Value:  "",
-			Path:   "/",
-			MaxAge: -1,
+			Name:     "session",
+			Value:    "",
+			Path:     "/",
+			MaxAge:   -1,
+			HttpOnly: true,
 		})
 
 		http.Redirect(w, r, "/", http.StatusSeeOther)

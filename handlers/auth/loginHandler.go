@@ -7,6 +7,7 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"strings"
 
 	"golang.org/x/crypto/bcrypt"
 )
@@ -22,7 +23,7 @@ func LoginHandler(dbConn *sql.DB) http.HandlerFunc {
 			)
 			if err != nil {
 				log.Printf("Template parse error: %v", err)
-				http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+				RenderError(w, http.StatusInternalServerError)
 				return
 			}
 
@@ -31,37 +32,47 @@ func LoginHandler(dbConn *sql.DB) http.HandlerFunc {
 			})
 			if err != nil {
 				log.Printf("Template execution error: %v", err)
-				http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+				RenderError(w, http.StatusInternalServerError)
 			}
 			return
 
 		case http.MethodPost:
 			if err := r.ParseForm(); err != nil {
 				log.Printf("Form parse error: %v", err)
-				http.Error(w, "Bad Request", http.StatusBadRequest)
+				RenderError(w, http.StatusBadRequest)
 				return
 			}
 
-			email := r.FormValue("email")
-			password := r.FormValue("password")
+			email := strings.TrimSpace(r.FormValue("email"))
+			password := strings.TrimSpace(r.FormValue("password"))
+
+			if email == "" || password == "" {
+				RenderError(w, http.StatusUnauthorized)
+				return
+			}
+
+			if !emailRegex.MatchString(email) {
+				RenderError(w, http.StatusUnauthorized)
+				return
+			}
 
 			user, err := db.GetUserByEmail(dbConn, email)
 			if err != nil {
 				log.Printf("User not found: %s - %v", email, err)
-				http.Error(w, "Invalid email or password", http.StatusUnauthorized)
+				RenderError(w, http.StatusUnauthorized)
 				return
 			}
 
 			if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(password)); err != nil {
 				log.Printf("Invalid password for user: %s", email)
-				http.Error(w, "Invalid email or password", http.StatusUnauthorized)
+				RenderError(w, http.StatusUnauthorized)
 				return
 			}
 
 			sessionID, err := sessions.CreateSession(dbConn, user.ID)
 			if err != nil {
 				log.Printf("Session creation failed for user: %s - %v", email, err)
-				http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+				RenderError(w, http.StatusInternalServerError)
 				return
 			}
 
@@ -70,14 +81,15 @@ func LoginHandler(dbConn *sql.DB) http.HandlerFunc {
 				Value:    sessionID,
 				Path:     "/",
 				HttpOnly: true,
+				MaxAge:   86400, // 1 day
+				SameSite: http.SameSiteLaxMode,
 			})
 
 			log.Printf("[✅ LOGIN] User logged in: %s", email)
-			log.Println("Redirecting to home page...")
 			http.Redirect(w, r, "/home", http.StatusSeeOther)
 
 		default:
-			http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+			RenderError(w, http.StatusMethodNotAllowed)
 		}
 	}
 }

@@ -6,9 +6,13 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"regexp"
+	"strings"
 
 	"golang.org/x/crypto/bcrypt"
 )
+
+var emailRegex = regexp.MustCompile(`^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$`)
 
 func RegisterHandler(dbConn *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
@@ -19,7 +23,7 @@ func RegisterHandler(dbConn *sql.DB) http.HandlerFunc {
 			)
 			if err != nil {
 				log.Println("Template parse error:", err)
-				http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+				RenderError(w, http.StatusInternalServerError)
 				return
 			}
 
@@ -29,28 +33,41 @@ func RegisterHandler(dbConn *sql.DB) http.HandlerFunc {
 				Title: "Join Our Forum - Create Account",
 			}
 
-			err = tmpl.ExecuteTemplate(w, "base", data)
-			if err != nil {
+			if err := tmpl.ExecuteTemplate(w, "base", data); err != nil {
 				log.Println("Template execution error:", err)
-				http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+				RenderError(w, http.StatusInternalServerError)
 			}
 			return
 		}
 
 		if r.Method == http.MethodPost {
 			if err := r.ParseForm(); err != nil {
-				http.Error(w, "Bad Request", http.StatusBadRequest)
+				RenderError(w, http.StatusBadRequest)
 				return
 			}
 
-			email := r.FormValue("email")
-			username := r.FormValue("username")
-			password := r.FormValue("password")
+			email := strings.TrimSpace(r.FormValue("email"))
+			username := strings.TrimSpace(r.FormValue("username"))
+			password := strings.TrimSpace(r.FormValue("password"))
 
-			// Check if email already exists
+			if email == "" || username == "" || password == "" {
+				RenderError(w, http.StatusBadRequest)
+				return
+			}
+
+			if !emailRegex.MatchString(email) {
+				RenderError(w, http.StatusUnauthorized)
+				return
+			}
+
+			if len(password) < 6 {
+				RenderError(w, http.StatusBadRequest)
+				return
+			}
+
 			exists, err := db.EmailExists(dbConn, email)
 			if err != nil {
-				http.Error(w, "Server Error", http.StatusInternalServerError)
+				RenderError(w, http.StatusInternalServerError)
 				return
 			}
 			if exists {
@@ -58,26 +75,23 @@ func RegisterHandler(dbConn *sql.DB) http.HandlerFunc {
 				return
 			}
 
-			// Hash the password using bcrypt
 			hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
 			if err != nil {
-				http.Error(w, "Could not hash password", http.StatusInternalServerError)
+				RenderError(w, http.StatusInternalServerError)
 				return
 			}
 
-			// Save user to DB
 			err = db.AddUser(dbConn, email, username, string(hashedPassword))
 			if err != nil {
-				http.Error(w, "Could not register user", http.StatusInternalServerError)
+				RenderError(w, http.StatusInternalServerError)
 				return
 			}
 
-			log.Printf("User registered: %s", email)
+			log.Printf("[✅ REGISTER] New user: %s", email)
 			http.Redirect(w, r, "/login", http.StatusSeeOther)
 			return
 		}
 
-		// Handle other methods
-		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+		RenderError(w, http.StatusMethodNotAllowed)
 	}
 }
