@@ -1,0 +1,6 @@
+# Prevent unnecessary files from being copied
+.git
+*.db
+*.log
+*.md
+node_modules
