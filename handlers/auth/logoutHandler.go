@@ -28,7 +28,7 @@ func LogoutHandler(db *sql.DB) http.HandlerFunc {
 			SameSite: http.SameSiteLaxMode,
 		})
 
-		// Redirect to home
-		http.Redirect(w, r, "/", http.StatusSeeOther)
+		// Redirect to login
+		http.Redirect(w, r, "/login", http.StatusSeeOther)
 	}
 }

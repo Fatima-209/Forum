@@ -2,14 +2,25 @@ package handlers
 
 import (
 	"database/sql"
+	"go-forum/sessions"
 	"html/template"
 	"log"
 	"net/http"
 )
 
-func HomeHandler(db *sql.DB) http.HandlerFunc {
+func IndexHandler(dbConn *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		// In future: fetch posts, categories, etc. from db
+		var userID int
+		var loggedIn bool
+
+		// Try to get session (optional)
+		cookie, err := r.Cookie("session")
+		if err == nil && cookie.Value != "" {
+			if uid, err := sessions.GetUserIDBySession(dbConn, cookie.Value); err == nil {
+				userID = uid
+				loggedIn = true
+			}
+		}
 
 		tmpl, err := template.ParseFiles(
 			"templates/layouts/base.html",
@@ -22,8 +33,9 @@ func HomeHandler(db *sql.DB) http.HandlerFunc {
 		}
 
 		err = tmpl.ExecuteTemplate(w, "base", map[string]interface{}{
-			"Title": "Home",
-			// "Posts": posts, etc.
+			"Title":    "Home",
+			"UserID":   userID,
+			"LoggedIn": loggedIn,
 		})
 		if err != nil {
 			log.Printf("Template execution error: %v", err)

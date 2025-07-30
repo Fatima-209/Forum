@@ -2,6 +2,7 @@ package main
 
 import (
 	"go-forum/db"
+	indexHandlers "go-forum/handlers"
 	authHandlers "go-forum/handlers/auth"
 	postHandlers "go-forum/handlers/posts"
 	"log"
@@ -21,7 +22,7 @@ func main() {
 	// =====================
 	//  Auth Routes
 	// =====================
-	http.HandleFunc("/", authHandlers.LoginHandler(dbConn))            // Login page
+	http.HandleFunc("/login", authHandlers.LoginHandler(dbConn))       // Login page
 	http.HandleFunc("/register", authHandlers.RegisterHandler(dbConn)) // Registration form
 	http.HandleFunc("/logout", authHandlers.LogoutHandler(dbConn))     // Logout handler
 
@@ -34,7 +35,7 @@ func main() {
 	// =====================
 	//  Post Viewing & Listing
 	// =====================
-	http.HandleFunc("/posts", postHandlers.HomeHandler(dbConn))                 // GET: all posts
+	http.HandleFunc("/", indexHandlers.IndexHandler(dbConn))                    // GET: all posts
 	http.HandleFunc("/post", postHandlers.ViewPostHandler(dbConn))              // GET: single post
 	http.HandleFunc("/post/comment", postHandlers.CreateCommentHandler(dbConn)) // POST: add comment
 
