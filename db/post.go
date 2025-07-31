@@ -2,6 +2,7 @@ package db
 
 import (
 	"database/sql"
+	"fmt"
 )
 
 // GetAllPosts fetches all posts (basic details, without categories or comments)
@@ -32,7 +33,6 @@ func GetAllPosts(db *sql.DB) ([]Post, error) {
 
 	return posts, nil
 }
-
 
 // GetPostWithDetails fetches a single post with user, category, and comments
 // TODO: Member C - Implement complex join to return full post detail
@@ -66,4 +66,21 @@ func GetPostWithDetails(db *sql.DB, postID int) (*Post, error) {
 	post.Comments = comments
 
 	return &post, nil
+}
+
+func InsertPost(db *sql.DB, userID int, title, content string) (string, error) {
+	res, err := db.Exec(`
+		INSERT INTO posts (user_id, title, content, time_created)
+		VALUES (?, ?, ?, CURRENT_TIMESTAMP)
+	`, userID, title, content)
+	if err != nil {
+		return "", err
+	}
+
+	lastID, err := res.LastInsertId()
+	if err != nil {
+		return "", err
+	}
+
+	return fmt.Sprintf("%d", lastID), nil
 }

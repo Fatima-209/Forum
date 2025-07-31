@@ -1,13 +1,13 @@
 {{ define "content" }}
-<!-- TODO: Add a page title like "Create a New Post" -->
+<h1>Create New Post</h1>
 
-<!-- TODO: Create a form with fields:
-    - Title (text input)
-    - Content (textarea)
-    - Category (dropdown, populated from backend)
-    - Submit button
--->
+<form method="POST" action="/submit-post">
+	<label for="title">Title:</label><br>
+	<input type="text" id="title" name="title" required><br><br>
 
-<!-- TODO: Show an error/success message if redirected with query params -->
+	<label for="content">Content:</label><br>
+	<textarea id="content" name="content" rows="6" required></textarea><br><br>
 
+	<button type="submit">Create Post</button>
+</form>
 {{ end }}

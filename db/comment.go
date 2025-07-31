@@ -30,6 +30,13 @@ func GetCommentsByPost(db *sql.DB, postID int) ([]Comment, error) {
 
 		comments = append(comments, comment)
 	}
-
 	return comments, nil
+}
+
+func InsertComment(db *sql.DB, postID, userID int, content string) error {
+	_, err := db.Exec(`
+		INSERT INTO comments (post_id, user_id, content, time_created)
+		VALUES (?, ?, ?, CURRENT_TIMESTAMP)
+	`, postID, userID, content)
+	return err
 }

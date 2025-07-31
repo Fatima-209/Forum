@@ -29,13 +29,13 @@ func main() {
 	// =====================
 	//  Post Creation
 	// =====================
-	http.HandleFunc("/create-post", postHandlers.CreatePostFormHandler(dbConn))   // GET: form
-	http.HandleFunc("/submit-post", postHandlers.CreatePostSubmitHandler(dbConn)) // POST: form submit
+	http.HandleFunc("/create-post", postHandlers.CreatePostFormHandler(dbConn))   // GET: show post creation form
+	http.HandleFunc("/submit-post", postHandlers.CreatePostSubmitHandler(dbConn)) // POST: handle post submission
 
 	// =====================
 	//  Post Viewing & Listing
 	// =====================
-	http.HandleFunc("/", indexHandlers.IndexHandler(dbConn))                    // GET: all posts
+	http.HandleFunc("/", indexHandlers.HomeHandler(dbConn))                     // GET: all posts
 	http.HandleFunc("/post", postHandlers.ViewPostHandler(dbConn))              // GET: single post
 	http.HandleFunc("/post/comment", postHandlers.CreateCommentHandler(dbConn)) // POST: add comment
 
