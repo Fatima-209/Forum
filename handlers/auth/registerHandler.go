@@ -31,15 +31,17 @@ func RegisterHandler(dbConn *sql.DB) http.HandlerFunc {
 
 			switch errorParam {
 			case "exists":
-				errorMsg = "Email is already registered"
+				errorMsg = "This email is already registered. Try logging in instead."
 			case "invalid":
-				errorMsg = "Invalid form submission"
+				errorMsg = "Something went wrong. Please try again."
 			case "shortpass":
-				errorMsg = "Password must be at least 6 characters"
+				errorMsg = "Password must be at least 6 characters long."
 			case "email":
-				errorMsg = "Invalid email format"
+				errorMsg = "Please enter a valid email address."
+			case "mismatch":
+				errorMsg = "Passwords do not match. Please double-check and try again."
 			case "empty":
-				errorMsg = "All fields are required"
+				errorMsg = "Please fill in all required fields."
 			}
 
 			data := struct {
@@ -66,6 +68,7 @@ func RegisterHandler(dbConn *sql.DB) http.HandlerFunc {
 			email := strings.TrimSpace(r.FormValue("email"))
 			username := strings.TrimSpace(r.FormValue("username"))
 			password := strings.TrimSpace(r.FormValue("password"))
+			confirmPassword := strings.TrimSpace(r.FormValue("confirm_password"))
 
 			if email == "" || username == "" || password == "" {
 				http.Redirect(w, r, "/register?error=empty", http.StatusSeeOther)
@@ -89,6 +92,11 @@ func RegisterHandler(dbConn *sql.DB) http.HandlerFunc {
 			}
 			if exists {
 				http.Redirect(w, r, "/register?error=exists", http.StatusSeeOther)
+				return
+			}
+
+			if err := db.ConfirmPasswordMatch(password, confirmPassword); err != nil {
+				http.Redirect(w, r, "/register?error="+err.Error(), http.StatusSeeOther)
 				return
 			}
 

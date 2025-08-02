@@ -4,7 +4,9 @@ import (
 	"go-forum/db"
 	indexHandlers "go-forum/handlers"
 	authHandlers "go-forum/handlers/auth"
+	categoryHandler "go-forum/handlers/category"
 	postHandlers "go-forum/handlers/posts"
+	profileHandler "go-forum/handlers/profile"
 	"log"
 	"net/http"
 
@@ -29,8 +31,17 @@ func main() {
 	// =====================
 	//  Post Creation
 	// =====================
-	http.HandleFunc("/create-post", postHandlers.CreatePostFormHandler(dbConn))   // GET: show post creation form
-	http.HandleFunc("/submit-post", postHandlers.CreatePostSubmitHandler(dbConn)) // POST: handle post submission
+	http.HandleFunc("/create-post", postHandlers.CreatePostHandler(dbConn))
+
+	// =====================
+	//  Browse Categories
+	// =====================
+	http.HandleFunc("/category", categoryHandler.ShowCategoriesHandler(dbConn)) // Show all categories
+
+	// =====================
+	//  Profile & User Info
+	// =====================
+	http.HandleFunc("/profile", profileHandler.ProfileHandler()) // User profile page
 
 	// =====================
 	//  Post Viewing & Listing

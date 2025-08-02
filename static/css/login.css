@@ -68,6 +68,17 @@ body::before {
     animation: gradientShift 6s ease infinite;
 }
 
+.form-error {
+    color: red;
+    background-color: #ffe6e6;
+    border: 1px solid #ff4d4d;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
 @keyframes gradientShift {
 
     0%,

@@ -3,48 +3,79 @@ package posts
 import (
 	"database/sql"
 	"go-forum/db"
+	"go-forum/sessions"
 	"html/template"
 	"log"
 	"net/http"
+	"strings"
 )
 
 func HomeHandler(dbConn *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		// ✅ Get all posts with user info
+		// ✅ Track session state
+		var loggedIn bool
+		var username string
+
+		if cookie, err := r.Cookie("session"); err == nil && cookie.Value != "" {
+			if userID, err := sessions.GetUserIDBySession(dbConn, cookie.Value); err == nil {
+				if user, err := db.GetUserByID(dbConn, userID); err == nil {
+					loggedIn = true
+					username = user.Username
+				}
+			}
+		}
+
+		// ✅ Get all posts
 		posts, err := db.GetAllPosts(dbConn)
 		if err != nil {
-			log.Printf("Error retrieving posts: %v", err)
+			log.Printf("[HomeHandler] Error retrieving posts: %v", err)
 			http.Error(w, "Failed to load posts", http.StatusInternalServerError)
 			return
 		}
 
-		// ✅ Get all categories for sidebar/filter
+		// ✅ Get all categories
 		categories, err := db.GetAllCategories(dbConn)
 		if err != nil {
-			log.Printf("Error retrieving categories: %v", err)
+			log.Printf("[HomeHandler] Error retrieving categories: %v", err)
 			http.Error(w, "Failed to load categories", http.StatusInternalServerError)
 			return
 		}
 
-		// ✅ Render template
-		tmpl, err := template.ParseFiles(
+		// ✅ Parse templates
+		funcMap := template.FuncMap{
+			"upper": strings.ToUpper,
+			"add":   func(a, b int) int { return a + b },
+			"truncate": func(s string, length int) string {
+				if len(s) <= length {
+					return s
+				}
+				return s[:length] + "..."
+			},
+		}
+
+		tmpl, err := template.New("base.html").Funcs(funcMap).ParseFiles(
 			"templates/layouts/base.html",
 			"templates/index.html",
 		)
+
 		if err != nil {
-			log.Printf("Template parsing error: %v", err)
-			http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+			log.Printf("[HomeHandler] Template parsing error: %v", err)
+			http.Error(w, "Template parsing failed", http.StatusInternalServerError)
 			return
 		}
 
-		err = tmpl.ExecuteTemplate(w, "base", map[string]interface{}{
+		// ✅ Execute with data
+		data := map[string]interface{}{
 			"Title":      "Community Home",
 			"Posts":      posts,
 			"Categories": categories,
-		})
-		if err != nil {
-			log.Printf("Template execution error: %v", err)
-			http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+			"LoggedIn":   loggedIn,
+			"Username":   username,
+		}
+
+		if err := tmpl.ExecuteTemplate(w, "base", data); err != nil {
+			log.Printf("[HomeHandler] Template execution error: %v", err)
+			http.Error(w, "Failed to render page", http.StatusInternalServerError)
 		}
 	}
 }

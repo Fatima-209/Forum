@@ -12,11 +12,12 @@ type User struct {
 type Post struct {
 	ID          int
 	UserID      int
-	Username 	string
+	Username    string
 	Title       string
 	Content     string
-	Categories []Category
-	Comments []Comment
+	LikesCount  int
+	Categories  []Category
+	Comments    []Comment
 	TimeCreated time.Time
 }
 
@@ -29,8 +30,9 @@ type Comment struct {
 }
 
 type Category struct {
-	ID   int
-	Name string
+	ID        int
+	Name      string
+	PostCount int
 }
 
 type CategoryPost struct {

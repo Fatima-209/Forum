@@ -2,6 +2,7 @@ package db
 
 import (
 	"database/sql"
+	"errors"
 	"fmt"
 	"log"
 )
@@ -68,6 +69,24 @@ func GetUserByEmail(db *sql.DB, email string) (*User, error) {
 	err := db.QueryRow(query, email).Scan(&user.ID, &user.Email, &user.Username, &user.PasswordHash)
 	if err != nil {
 		return nil, fmt.Errorf("user not found or scan failed: %w", err)
+	}
+	return &user, nil
+}
+
+func ConfirmPasswordMatch(password, confirmPassword string) error {
+	if password != confirmPassword {
+		return errors.New("mismatch")
+	}
+	return nil
+}
+
+// GetUserByID retrieves a user by their ID (used for session auth)
+func GetUserByID(db *sql.DB, userID int) (*User, error) {
+	var user User
+	query := "SELECT user_id, email, username, password_hash FROM users WHERE user_id = ?"
+	err := db.QueryRow(query, userID).Scan(&user.ID, &user.Email, &user.Username, &user.PasswordHash)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get user by ID: %w", err)
 	}
 	return &user, nil
 }
