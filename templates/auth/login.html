@@ -35,7 +35,7 @@
         </div>
     </div>
 
-    <form action="/login" method="POST">
+    <form action="/login" method="POST" autocomplete="off">
 
         {{ if .ErrorText }}
         <div class="form-error">
@@ -45,13 +45,13 @@
         
         <div class="form-group">
             <label for="email" class="form-label">Email Address</label>
-            <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email address"
+            <input type="email" id="email" name="email" class="form-input" autocomplete="off" placeholder="Enter your email address"
                 required>
         </div>
 
         <div class="form-group">
             <label for="password" class="form-label">Password</label>
-            <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password"
+            <input type="password" id="password" name="password" class="form-input" autocomplete="off" placeholder="Enter your password"
                 required>
         </div>
 

@@ -8,7 +8,7 @@ func GetCommentsByPost(db *sql.DB, postID int) ([]Comment, error) {
 	rows, err := db.Query(`
 		SELECT c.comment_id, c.post_id, c.content, c.user_id, c.time, u.username
 		FROM comments c
-		JOIN user u ON c.user_id = u.user_id
+		JOIN users u ON c.user_id = u.user_id
 		WHERE c.post_id = ?
 		ORDER BY c.time ASC
 	`, postID)

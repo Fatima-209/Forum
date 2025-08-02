@@ -10,10 +10,14 @@ import (
 
 func GetAllPosts(db *sql.DB) ([]Post, error) {
 	rows, err := db.Query(`
-		SELECT p.post_id, p.title, p.content , u.username
-		FROM posts p
-		JOIN user u ON p.user_id = u.user_id
-		ORDER BY p.post_id DESC
+	SELECT 
+    p.post_id, p.user_id, u.username, p.title, p.content, p.time_created,
+    COUNT(ld.like_dislike_id) FILTER (WHERE ld.is_like = 1 AND ld.comment_id IS NULL) AS likes_count
+	FROM posts p
+	JOIN users u ON p.user_id = u.user_id
+	LEFT JOIN like_dislike ld ON p.post_id = ld.post_id
+	GROUP BY p.post_id, u.username
+	ORDER BY p.time_created DESC;
 	`)
 	if err != nil {
 		return nil, err
@@ -24,7 +28,16 @@ func GetAllPosts(db *sql.DB) ([]Post, error) {
 
 	for rows.Next() {
 		var post Post
-		err := rows.Scan(&post.ID, &post.Title, &post.Content, &post.Username)
+		err := rows.Scan(
+			&post.ID,
+			&post.UserID,
+			&post.Username,
+			&post.Title,
+			&post.Content,
+			&post.TimeCreated,
+			&post.LikesCount, // ✅ Make sure you scan it
+		)
+
 		if err != nil {
 			return nil, err
 		}
@@ -41,7 +54,7 @@ func GetPostWithDetails(db *sql.DB, postID int) (*Post, error) {
 	row := db.QueryRow(`
 		SELECT p.post_id, p.user_id, u.username, p.title, p.content, p.time_created
 		FROM posts p
-		JOIN user u ON p.user_id = u.user_id
+		JOIN users u ON p.user_id = u.user_id
 		WHERE p.post_id = ?
 	`, postID)
 
@@ -83,4 +96,11 @@ func InsertPost(db *sql.DB, userID int, title, content string) (string, error) {
 	}
 
 	return fmt.Sprintf("%d", lastID), nil
+}
+
+func GetPostByID(db *sql.DB, postID string) (Post, error) {
+	var post Post
+	query := `SELECT post_id, user_id, title, content, time_created FROM posts WHERE post_id = ?`
+	err := db.QueryRow(query, postID).Scan(&post.ID, &post.UserID, &post.Title, &post.Content, &post.TimeCreated)
+	return post, err
 }

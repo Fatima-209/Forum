@@ -1,0 +1,133 @@
+{{ define "styles" }}
+<link rel="stylesheet" href="/static/css/profile.css">
+{{ end }}
+
+{{ define "content" }}
+<main class="main-content container">
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar">J</div>
+            <h1 class="profile-name">John Doe</h1>
+            <p class="profile-role">Active Community Member</p>
+            <p class="profile-joined">Member since March 2024</p>
+
+            <div class="profile-stats">
+                <div class="stat-card">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Posts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">48</div>
+                    <div class="stat-label">Comments</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">Likes Received</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Achievements</div>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <a href="#" class="action-btn primary">✏️ Edit Profile</a>
+                <a href="#" class="action-btn">⚙️ Settings</a>
+                <a href="#" class="action-btn">📊 Analytics</a>
+            </div>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-main">
+                <h2 class="section-title">My Recent Posts</h2>
+
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    {{/* Repeat this block for each post */}}
+                    <div class="post-card">
+                        <div class="post-card-header">
+                            <span class="post-category">💻 Technology</span>
+                            <span class="post-date">2 days ago</span>
+                        </div>
+                        <h3 class="post-title">Getting Started with React Hooks</h3>
+                        <p class="post-excerpt">
+                            A comprehensive guide to understanding and implementing React Hooks in your projects...
+                        </p>
+                        <div class="post-stats">
+                            <span>👁️ 89 views</span>
+                            <span>💬 15 comments</span>
+                            <span>👍 23 likes</span>
+                        </div>
+                    </div>
+                    {{/* End repeat block */}}
+                </div>
+            </div>
+
+            <div class="profile-sidebar">
+                <div class="widget">
+                    <h3 class="widget-title">🏆 Achievements</h3>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🌟</div>
+                        <div class="achievement-info">
+                            <div class="achievement-name">First Post</div>
+                            <div class="achievement-desc">Created your first post</div>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">💬</div>
+                        <div class="achievement-info">
+                            <div class="achievement-name">Conversationalist</div>
+                            <div class="achievement-desc">Made 50+ comments</div>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">❤️</div>
+                        <div class="achievement-info">
+                            <div class="achievement-name">Well Liked</div>
+                            <div class="achievement-desc">Received 100+ likes</div>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🔥</div>
+                        <div class="achievement-info">
+                            <div class="achievement-name">Active Member</div>
+                            <div class="achievement-desc">Active for 30+ days</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h3 class="widget-title">📈 Recent Activity</h3>
+                    <div class="activity-item">
+                        <div class="activity-icon">👍</div>
+                        <div>
+                            <div class="activity-text">Liked Alex's post</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">💬</div>
+                        <div>
+                            <div class="activity-text">Commented on Sarah's post</div>
+                            <div class="activity-time">4 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">📝</div>
+                        <div>
+                            <div class="activity-text">Created a new post</div>
+                            <div class="activity-time">2 days ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">👥</div>
+                        <div>
+                            <div class="activity-text">Emma started following you</div>
+                            <div class="activity-time">3 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{{ end }}

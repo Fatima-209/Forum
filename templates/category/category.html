@@ -1,0 +1,52 @@
+{{ define "styles" }}
+<link rel="stylesheet" href="/static/css/category.css">
+{{ end }}
+
+{{ define "content" }}
+<main class="main-content container">
+    <div class="categories-container">
+        <h1 class="page-title">Browse Categories</h1>
+        <p class="page-subtitle">Explore different topics and join conversations that interest you</p>
+
+        <div class="categories-grid">
+            {{/* Example Static Category Cards — replace with dynamic later */}}
+            <div class="category-card">
+                <div class="category-header">
+                    <div class="category-icon">💻</div>
+                    <div class="category-info">
+                        <h3>Technology</h3>
+                        <div class="category-stats">2.3K posts • 15K comments</div>
+                    </div>
+                </div>
+                <p class="category-description">
+                    Discuss the latest in tech, programming, AI, and digital innovation. Share your coding experiences and learn from fellow developers.
+                </p>
+                <div class="category-meta">
+                    <div class="category-counts">
+                        <span>📈 Very Active</span>
+                        <span>👥 1.2K members</span>
+                    </div>
+                    <a href="/categories/technology" class="category-link">View Posts →</a>
+                </div>
+                <div class="recent-posts">
+                    <div class="recent-posts-title">Recent Posts</div>
+                    <div class="recent-post">
+                        <div class="recent-post-title">The Future of AI in Web Development</div>
+                        <div class="recent-post-time">2h ago</div>
+                    </div>
+                    <div class="recent-post">
+                        <div class="recent-post-title">React vs Vue: Which to Choose?</div>
+                        <div class="recent-post-time">4h ago</div>
+                    </div>
+                    <div class="recent-post">
+                        <div class="recent-post-title">Scalable APIs with Node.js</div>
+                        <div class="recent-post-time">6h ago</div>
+                    </div>
+                </div>
+            </div>
+
+            {{/* Repeat for each hardcoded category OR later loop through .Categories */}}
+        </div>
+    </div>
+</main>
+{{ end }}
