@@ -8,9 +8,10 @@ import (
 	"net/http"
 )
 
-// ShowCategoriesHandler renders a list of all categories
+// ShowCategoriesHandler handles the request to display all categories
 func ShowCategoriesHandler(dbConn *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		// Fetch categories
 		categories, err := db.GetAllCategories(dbConn)
 		if err != nil {
 			log.Printf("Error fetching categories: %v", err)
@@ -18,6 +19,7 @@ func ShowCategoriesHandler(dbConn *sql.DB) http.HandlerFunc {
 			return
 		}
 
+		// Load templates
 		tmpl, err := template.ParseFiles(
 			"templates/layouts/base.html",
 			"templates/category/category.html",
@@ -28,6 +30,7 @@ func ShowCategoriesHandler(dbConn *sql.DB) http.HandlerFunc {
 			return
 		}
 
+		// Render template
 		err = tmpl.ExecuteTemplate(w, "base", map[string]any{
 			"Title":      "Browse Categories",
 			"Categories": categories,

@@ -2,8 +2,7 @@ package db
 
 import "database/sql"
 
-// GetAllCategories returns all available categories
-// TODO: Member C - Implement SELECT * FROM category
+// GetAllCategories returns all available categories with post counts
 func GetAllCategories(db *sql.DB) ([]Category, error) {
 	rows, err := db.Query(`
 		SELECT c.id, c.name, COUNT(cp.post_id) as post_count
@@ -18,7 +17,7 @@ func GetAllCategories(db *sql.DB) ([]Category, error) {
 	var categories []Category
 	for rows.Next() {
 		var c Category
-		err := rows.Scan(&c.ID, &c.Name, &c.PostCount) // Make sure PostCount is scanned
+		err := rows.Scan(&c.ID, &c.Name, &c.PostCount)
 		if err != nil {
 			return nil, err
 		}
@@ -27,13 +26,12 @@ func GetAllCategories(db *sql.DB) ([]Category, error) {
 	return categories, nil
 }
 
-// GetCategoriesByPost returns all categories associated with a post
-// TODO: Member C - Implement JOIN between category_post and category
+// GetCategoriesByPost returns all categories associated with a specific post
 func GetCategoriesByPost(db *sql.DB, postID int) ([]Category, error) {
 	rows, err := db.Query(`
-		SELECT c.category_id, c.category_name
+		SELECT c.id, c.name
 		FROM category_post cp
-		JOIN category c ON cp.category_id = c.category_id
+		JOIN categories c ON cp.category_id = c.id
 		WHERE cp.post_id = ?
 	`, postID)
 	if err != nil {
@@ -52,3 +50,10 @@ func GetCategoriesByPost(db *sql.DB, postID int) ([]Category, error) {
 	}
 	return categories, nil
 }
+
+func LinkCategoryToPost(db *sql.DB, postID, categoryID int) error {
+	_, err := db.Exec(`INSERT INTO category_post (post_id, category_id) VALUES (?, ?)`, postID, categoryID)
+	return err
+}
+
+// Category represents a forum category with its ID, name, and post count

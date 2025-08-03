@@ -105,34 +105,30 @@
                     {{ range .Posts }}
                     <article class="post-card">
                         <div class="post-header">
+                            <!-- Left: Avatar + Name + Date -->
                             <div class="post-author">
-                                {{ if .Username }}
-                                <div class="user-avatar">{{ printf "%c" (index .Username 0) | upper }}</div>
-                                {{ else }}
-                                <div class="user-avatar">?</div>
+                                <div class="author-avatar">{{ printf "%c" (index .Username 0) | upper }}</div>
+                                <div class="author-info">
+                                    <h4>{{ .Username }}</h4>
+                                    <span>{{ .TimeCreated.Format "Jan 2, 2006" }}</span>
+                                </div>
+                            </div>
+
+                            <!-- Right: Categories (INSIDE post-header) -->
+                            <div class="post-categories">
+                                {{ range .Categories }}
+                                <span class="post-category">{{ .Name }}</span>
                                 {{ end }}
                             </div>
-                            <div class="author-info">
-                                <h4>{{ .Username }}</h4>
-                                <span>{{ .TimeCreated.Format "Jan 2, 2006" }}</span>
-                            </div>
                         </div>
 
-                        <div class="post-categories">
-                            {{ range .Categories }}
-                            <span class="post-category">{{ .Name }}</span>
-                            {{ end }}
-                        </div>
-
+                        <!-- Title and Content -->
                         <h3 class="post-title">{{ .Title }}</h3>
                         <p class="post-excerpt">{{ truncate .Content 120 }}</p>
 
+                        <!-- Footer -->
                         <div class="post-footer">
-                            <div class="post-stats">
-                                <span class="post-stat">👍 {{ .LikesCount }} likes</span>
-                                <span class="post-stat">💬 {{ len .Comments }} replies</span>
-                            </div>
-                            <a class="interact-btn" href="/posts/{{ .ID }}">Join Discussion →</a>
+                            ...
                         </div>
                     </article>
                     {{ end }}

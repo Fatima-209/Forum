@@ -2,7 +2,6 @@ package db
 
 import (
 	"database/sql"
-	"fmt"
 )
 
 // GetAllPosts fetches all posts (basic details, without categories or comments)
@@ -81,21 +80,13 @@ func GetPostWithDetails(db *sql.DB, postID int) (*Post, error) {
 	return &post, nil
 }
 
-func InsertPost(db *sql.DB, userID int, title, content string) (string, error) {
-	res, err := db.Exec(`
-		INSERT INTO posts (user_id, title, content, time_created)
-		VALUES (?, ?, ?, CURRENT_TIMESTAMP)
-	`, userID, title, content)
+func InsertPost(db *sql.DB, userID int, title, content string) (int, error) {
+	res, err := db.Exec(`INSERT INTO posts (user_id, title, content) VALUES (?, ?, ?)`, userID, title, content)
 	if err != nil {
-		return "", err
+		return 0, err
 	}
-
-	lastID, err := res.LastInsertId()
-	if err != nil {
-		return "", err
-	}
-
-	return fmt.Sprintf("%d", lastID), nil
+	id, err := res.LastInsertId()
+	return int(id), err
 }
 
 func GetPostByID(db *sql.DB, postID string) (Post, error) {

@@ -46,7 +46,6 @@ func main() {
 	// =====================
 	//  Post Viewing & Listing
 	// =====================
-	http.HandleFunc("/", indexHandlers.HomeHandler(dbConn))                     // GET: all posts
 	http.HandleFunc("/post", postHandlers.ViewPostHandler(dbConn))              // GET: single post
 	http.HandleFunc("/post/comment", postHandlers.CreateCommentHandler(dbConn)) // POST: add comment
 
@@ -59,6 +58,10 @@ func main() {
 	http.HandleFunc("/favicon.ico", func(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 	})
+	// =====================
+	//  Home Page
+	// =====================
+	http.HandleFunc("/", indexHandlers.HomeHandler(dbConn)) // GET: all posts
 
 	log.Println("🚀 Server running at http://localhost:8080/")
 	log.Fatal(http.ListenAndServe(":8080", nil))

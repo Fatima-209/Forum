@@ -5,7 +5,7 @@
 {{ define "content" }}
 <main class="main-content container">
     <div class="create-post-container">
-                <!-- Back Button -->
+        <!-- Back Button -->
         <a href="/" class="back-btn">← Back to Home</a>
         <h1 class="page-title">Create New Post</h1>
         <p class="page-subtitle">Share your thoughts and ideas with the community</p>
@@ -13,63 +13,35 @@
         <form action="/create-post" method="POST">
             <div class="form-group">
                 <label for="title" class="form-label">Post Title</label>
-                <input 
-                    type="text" 
-                    id="title" 
-                    name="title" 
-                    class="form-input" 
-                    placeholder="Enter an engaging title for your post"
-                    required
-                >
+                <input type="text" id="title" name="title" class="form-input"
+                    placeholder="Enter an engaging title for your post" required>
             </div>
 
             <div class="form-group">
                 <label for="content" class="form-label">Post Content</label>
-                <textarea 
-                    id="content" 
-                    name="content" 
-                    class="form-textarea" 
-                    placeholder="Write your post content here..."
-                    required
-                ></textarea>
+                <textarea id="content" name="content" class="form-textarea"
+                    placeholder="Write your post content here..." required></textarea>
             </div>
 
             <div class="form-group">
                 <label class="form-label">Select Categories</label>
                 <div class="category-grid">
+                    {{ range .Categories }}
                     <label class="category-option">
-                        <input type="checkbox" name="categories" value="technology">
-                        <span class="category-icon">💻</span>
-                        <span class="category-name">Technology</span>
+                        <input type="checkbox" name="categories" value="{{ .ID }}">
+                        <span class="category-icon">
+                            {{ if eq .Name "Technology" }}💻{{ end }}
+                            {{ if eq .Name "Creative Arts" }}🎨{{ end }}
+                            {{ if eq .Name "Lifestyle" }}🌱{{ end }}
+                            {{ if eq .Name "Education" }}🎓{{ end }}
+                            {{ if eq .Name "Gaming" }}🎮{{ end }}
+                            {{ if eq .Name "Business" }}💼{{ end }}
+                        </span>
+                        <span class="category-name">{{ .Name }}</span>
                     </label>
-                    <label class="category-option">
-                        <input type="checkbox" name="categories" value="creative-arts">
-                        <span class="category-icon">🎨</span>
-                        <span class="category-name">Creative Arts</span>
-                    </label>
-                    <label class="category-option">
-                        <input type="checkbox" name="categories" value="lifestyle">
-                        <span class="category-icon">🌱</span>
-                        <span class="category-name">Lifestyle</span>
-                    </label>
-                    <label class="category-option">
-                        <input type="checkbox" name="categories" value="education">
-                        <span class="category-icon">🎓</span>
-                        <span class="category-name">Education</span>
-                    </label>
-                    <label class="category-option">
-                        <input type="checkbox" name="categories" value="gaming">
-                        <span class="category-icon">🎮</span>
-                        <span class="category-name">Gaming</span>
-                    </label>
-                    <label class="category-option">
-                        <input type="checkbox" name="categories" value="business">
-                        <span class="category-icon">💼</span>
-                        <span class="category-name">Business</span>
-                    </label>
+                    {{ end }}
                 </div>
             </div>
-
             <button type="submit" class="submit-btn">✨ Publish Post</button>
         </form>
     </div>

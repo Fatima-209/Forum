@@ -33,6 +33,29 @@ func HomeHandler(dbConn *sql.DB) http.HandlerFunc {
 			return
 		}
 
+		// ✅ Attach categories to each post
+		for i := range posts {
+			cats, err := db.GetCategoriesByPost(dbConn, posts[i].ID)
+			if err != nil {
+				log.Printf("[HomeHandler] Error fetching categories for post ID %d: %v", posts[i].ID, err)
+				continue
+			}
+			posts[i].Categories = cats
+		}
+
+		for i := range posts {
+			cats, err := db.GetCategoriesByPost(dbConn, posts[i].ID)
+			if err != nil {
+				log.Printf("❌ Error fetching categories for post ID %d: %v", posts[i].ID, err)
+				continue
+			}
+			log.Printf("✅ Post ID %d has %d categories", posts[i].ID, len(cats))
+			for _, cat := range cats {
+				log.Printf("   - Category: %s (ID: %d)", cat.Name, cat.ID)
+			}
+			posts[i].Categories = cats
+		}
+
 		// ✅ Get all categories
 		categories, err := db.GetAllCategories(dbConn)
 		if err != nil {
