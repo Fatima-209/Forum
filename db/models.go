@@ -19,14 +19,19 @@ type Post struct {
 	Categories  []Category
 	Comments    []Comment
 	TimeCreated time.Time
+	Likes       int // <-- add this
+	Dislikes    int // <-- add this
 }
 
 type Comment struct {
-	ID      int
-	PostID  int
-	Content string
-	UserID  int
-	Time    time.Time
+	ID       int
+	PostID   int
+	Username string
+	Content  string
+	UserID   int
+	Time     time.Time
+	Likes    int // <-- add this
+	Dislikes int // <-- add this
 }
 
 type Category struct {

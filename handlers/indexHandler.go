@@ -49,7 +49,7 @@ func HomeHandler(dbConn *sql.DB) http.HandlerFunc {
 				log.Printf("❌ Error fetching categories for post ID %d: %v", posts[i].ID, err)
 				continue
 			}
-			log.Printf("✅ Post ID %d has %d categories", posts[i].ID, len(cats))
+
 			for _, cat := range cats {
 				log.Printf("   - Category: %s (ID: %d)", cat.Name, cat.ID)
 			}

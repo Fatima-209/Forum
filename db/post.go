@@ -89,9 +89,24 @@ func InsertPost(db *sql.DB, userID int, title, content string) (int, error) {
 	return int(id), err
 }
 
-func GetPostByID(db *sql.DB, postID string) (Post, error) {
+func GetPostByID(db *sql.DB, postID int) (Post, error) {
 	var post Post
-	query := `SELECT post_id, user_id, title, content, time_created FROM posts WHERE post_id = ?`
-	err := db.QueryRow(query, postID).Scan(&post.ID, &post.UserID, &post.Title, &post.Content, &post.TimeCreated)
-	return post, err
+	const query = `
+		SELECT 
+			p.post_id, 
+			p.user_id, 
+			u.username, 
+			p.title, 
+			p.content, 
+			p.time_created
+		FROM posts p
+		JOIN users u ON p.user_id = u.user_id
+		WHERE p.post_id = ?
+	`
+	err := db.QueryRow(query, postID).
+		Scan(&post.ID, &post.UserID, &post.Username, &post.Title, &post.Content, &post.TimeCreated)
+	if err != nil {
+		return Post{}, err
+	}
+	return post, nil
 }

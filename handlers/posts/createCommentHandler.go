@@ -1,58 +1,57 @@
+// posts/comment.go
 package posts
 
 import (
 	"database/sql"
+	"fmt"
 	"go-forum/db"
 	"go-forum/sessions"
 	"log"
 	"net/http"
 	"strconv"
-	"strings"
+	"time"
 )
 
 func CreateCommentHandler(dbConn *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
-			http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 			return
 		}
 
-		// ✅ Parse and validate form values
-		if err := r.ParseForm(); err != nil {
-			http.Error(w, "Invalid form data", http.StatusBadRequest)
+		// Step 1: Session check
+		var userID int
+		if cookie, err := r.Cookie("session"); err == nil && cookie.Value != "" {
+			if uid, err := sessions.GetUserIDBySession(dbConn, cookie.Value); err == nil {
+				if user, err := db.GetUserByID(dbConn, uid); err == nil {
+					userID = user.ID
+				}
+			}
+		}
+		if userID == 0 {
+			http.Error(w, "Unauthorized", http.StatusUnauthorized)
 			return
 		}
 
-		commentText := strings.TrimSpace(r.FormValue("comment"))
+		// Step 2: Parse form values
 		postIDStr := r.FormValue("post_id")
-
-		if commentText == "" || postIDStr == "" {
-			http.Error(w, "Missing comment or post ID", http.StatusBadRequest)
-			return
-		}
+		content := r.FormValue("comment")
 
 		postID, err := strconv.Atoi(postIDStr)
-		if err != nil {
-			http.Error(w, "Invalid post ID", http.StatusBadRequest)
+		if err != nil || content == "" {
+			http.Error(w, "Invalid form input", http.StatusBadRequest)
 			return
 		}
 
-		// ✅ Check session
-		userID, ok := sessions.IsAuthenticated(dbConn, r)
-		if !ok {
-			http.Redirect(w, r, "/login", http.StatusSeeOther)
-			return
-		}
-
-		// ✅ Save comment to DB
-		err = db.InsertComment(dbConn, postID, userID, commentText)
+		// Step 3: Insert comment into database
+		err = db.InsertComment(dbConn, postID, userID, content, time.Now())
 		if err != nil {
-			log.Printf("Failed to insert comment: %v", err)
+			log.Println("❌ Error inserting comment:", err)
 			http.Error(w, "Failed to save comment", http.StatusInternalServerError)
 			return
 		}
 
-		// ✅ Redirect back to post view
-		http.Redirect(w, r, "/post?id="+strconv.Itoa(postID), http.StatusSeeOther)
+		// Step 4: Redirect back to post page
+		http.Redirect(w, r, fmt.Sprintf("/posts?id=%d", postID), http.StatusSeeOther)
 	}
 }

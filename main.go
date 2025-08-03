@@ -46,8 +46,12 @@ func main() {
 	// =====================
 	//  Post Viewing & Listing
 	// =====================
-	http.HandleFunc("/post", postHandlers.ViewPostHandler(dbConn))              // GET: single post
+	http.HandleFunc("/posts", postHandlers.ViewPostHandler(dbConn))
 	http.HandleFunc("/post/comment", postHandlers.CreateCommentHandler(dbConn)) // POST: add comment
+	http.HandleFunc("/like/post", postHandlers.LikePostHandler(dbConn))
+	http.HandleFunc("/dislike/post", postHandlers.DislikePostHandler(dbConn))
+	http.HandleFunc("/like/comment", postHandlers.LikeCommentHandler(dbConn))
+	http.HandleFunc("/dislike/comment", postHandlers.DislikeCommentHandler(dbConn))
 
 	// =====================
 	// Static Files

@@ -1,0 +1,512 @@
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+ }
+
+ body {
+     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+     min-height: 100vh;
+     position: relative;
+     overflow-x: hidden;
+ }
+
+ body::before {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: 0;
+     right: 0;
+     bottom: 0;
+     background:
+         radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+         radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+         radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+     pointer-events: none;
+ }
+
+ .floating-shapes {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     overflow: hidden;
+     pointer-events: none;
+     z-index: 1;
+ }
+
+ .shape {
+     position: absolute;
+     border-radius: 50%;
+     background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+     animation: float 8s ease-in-out infinite;
+ }
+
+ .shape:nth-child(1) {
+     width: 100px;
+     height: 100px;
+     top: 10%;
+     left: 5%;
+     animation-delay: 0s;
+ }
+
+ .shape:nth-child(2) {
+     width: 150px;
+     height: 150px;
+     top: 60%;
+     right: 5%;
+     animation-delay: 3s;
+ }
+
+ .shape:nth-child(3) {
+     width: 80px;
+     height: 80px;
+     top: 30%;
+     right: 15%;
+     animation-delay: 6s;
+ }
+
+ @keyframes float {
+
+     0%,
+     100% {
+         transform: translateY(0px) rotate(0deg);
+     }
+
+     50% {
+         transform: translateY(-30px) rotate(180deg);
+     }
+ }
+
+ /* Header */
+ .header {
+     background: rgba(255, 255, 255, 0.1);
+     backdrop-filter: blur(20px);
+     border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+     padding: 20px 0;
+     position: sticky;
+     top: 0;
+     z-index: 100;
+ }
+
+ .header-content {
+     max-width: 1200px;
+     margin: 0 auto;
+     padding: 0 20px;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+ }
+
+ .logo {
+     display: flex;
+     align-items: center;
+     gap: 12px;
+     text-decoration: none;
+ }
+
+ .logo-icon {
+     width: 48px;
+     height: 48px;
+     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+     border-radius: 12px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+ }
+
+ .logo-icon::after {
+     content: '💬';
+     font-size: 24px;
+     filter: brightness(0) invert(1);
+ }
+
+ .logo-text {
+     font-size: 24px;
+     font-weight: 700;
+     color: white;
+     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+ }
+
+ .nav-buttons {
+     display: flex;
+     gap: 12px;
+     align-items: center;
+ }
+
+ .btn {
+     padding: 12px 24px;
+     border: none;
+     border-radius: 12px;
+     font-size: 14px;
+     font-weight: 600;
+     cursor: pointer;
+     transition: all 0.3s ease;
+     text-decoration: none;
+     display: inline-flex;
+     align-items: center;
+     gap: 8px;
+ }
+
+ .btn-primary {
+     background: rgba(255, 255, 255, 0.2);
+     color: white;
+     border: 1px solid rgba(255, 255, 255, 0.3);
+ }
+
+ .btn-primary:hover {
+     background: rgba(255, 255, 255, 0.3);
+     transform: translateY(-2px);
+ }
+
+ /* Main Content */
+ .main-content {
+     max-width: 1000px;
+     margin: 40px auto;
+     padding: 0 20px;
+     position: relative;
+     z-index: 2;
+ }
+
+ .post-container {
+     background: rgba(255, 255, 255, 0.95);
+     backdrop-filter: blur(20px);
+     border-radius: 24px;
+     box-shadow:
+         0 32px 64px rgba(0, 0, 0, 0.15),
+         0 0 0 1px rgba(255, 255, 255, 0.2);
+     overflow: hidden;
+     position: relative;
+ }
+
+ .post-container::before {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: 0;
+     right: 0;
+     height: 4px;
+     background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+     background-size: 300% 100%;
+     animation: gradientShift 6s ease infinite;
+ }
+
+ @keyframes gradientShift {
+
+     0%,
+     100% {
+         background-position: 0% 50%;
+     }
+
+     50% {
+         background-position: 100% 50%;
+     }
+ }
+
+ .post-header {
+     padding: 48px 48px 32px;
+     border-bottom: 1px solid #f1f5f9;
+ }
+
+ .post-meta {
+     display: flex;
+     justify-content: space-between;
+     align-items: flex-start;
+     margin-bottom: 24px;
+ }
+
+ .post-author {
+     display: flex;
+     align-items: center;
+     gap: 16px;
+ }
+
+ .author-avatar {
+     width: 56px;
+     height: 56px;
+     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+     border-radius: 50%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     color: white;
+     font-weight: 700;
+     font-size: 20px;
+     box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+ }
+
+ .author-info h3 {
+     font-size: 18px;
+     font-weight: 600;
+     color: #374151;
+     margin-bottom: 4px;
+ }
+
+ .author-info span {
+     font-size: 14px;
+     color: #94a3b8;
+ }
+
+ .post-category {
+     background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+     color: #667eea;
+     padding: 8px 16px;
+     border-radius: 20px;
+     font-size: 14px;
+     font-weight: 500;
+     border: 1px solid rgba(102, 126, 234, 0.2);
+ }
+
+ .post-title {
+     font-size: 36px;
+     font-weight: 700;
+     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+     -webkit-background-clip: text;
+     -webkit-text-fill-color: transparent;
+     background-clip: text;
+     margin-bottom: 16px;
+     line-height: 1.2;
+ }
+
+ .post-stats {
+     display: flex;
+     gap: 24px;
+     font-size: 14px;
+     color: #94a3b8;
+ }
+
+ .post-stat {
+     display: flex;
+     align-items: center;
+     gap: 6px;
+ }
+
+ .post-content {
+     padding: 32px 48px;
+     border-bottom: 1px solid #f1f5f9;
+ }
+
+ .post-text {
+     font-size: 16px;
+     line-height: 1.7;
+     color: #374151;
+     margin-bottom: 32px;
+ }
+
+ .post-actions {
+     display: flex;
+     gap: 16px;
+     justify-content: center;
+ }
+
+ .action-btn {
+     display: flex;
+     align-items: center;
+     gap: 8px;
+     padding: 12px 24px;
+     border: 2px solid #e2e8f0;
+     border-radius: 12px;
+     background: white;
+     color: #64748b;
+     font-size: 14px;
+     font-weight: 500;
+     cursor: pointer;
+     transition: all 0.3s ease;
+     text-decoration: none;
+ }
+
+ .action-btn:hover {
+     border-color: #667eea;
+     color: #667eea;
+     transform: translateY(-2px);
+ }
+
+ .action-btn.liked {
+     border-color: #10b981;
+     color: #10b981;
+     background: rgba(16, 185, 129, 0.05);
+ }
+
+ .action-btn.disliked {
+     border-color: #ef4444;
+     color: #ef4444;
+     background: rgba(239, 68, 68, 0.05);
+ }
+
+ /* Comments Section */
+ .comments-section {
+     padding: 48px;
+ }
+
+ .comments-title {
+     font-size: 24px;
+     font-weight: 700;
+     color: #374151;
+     margin-bottom: 32px;
+ }
+
+ .comment-form {
+     background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+     border: 1px solid rgba(102, 126, 234, 0.1);
+     border-radius: 16px;
+     padding: 24px;
+     margin-bottom: 32px;
+ }
+
+ .form-textarea {
+     width: 100%;
+     padding: 16px 20px;
+     border: 2px solid #e2e8f0;
+     border-radius: 12px;
+     font-size: 14px;
+     background: white;
+     transition: all 0.3s ease;
+     outline: none;
+     font-family: inherit;
+     resize: vertical;
+     min-height: 100px;
+     margin-bottom: 16px;
+ }
+
+ .form-textarea:focus {
+     border-color: #667eea;
+     box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+ }
+
+ .submit-comment-btn {
+     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+     color: white;
+     border: none;
+     border-radius: 12px;
+     padding: 12px 24px;
+     font-size: 14px;
+     font-weight: 600;
+     cursor: pointer;
+     transition: all 0.3s ease;
+ }
+
+ .submit-comment-btn:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+ }
+
+ .comments-list {
+     display: flex;
+     flex-direction: column;
+     gap: 24px;
+ }
+
+ .comment {
+     background: white;
+     border-radius: 16px;
+     padding: 24px;
+     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+     border: 1px solid rgba(102, 126, 234, 0.1);
+     transition: all 0.3s ease;
+ }
+
+ .comment:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 8px 32px rgba(102, 126, 234, 0.15);
+ }
+
+ .comment-header {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     margin-bottom: 16px;
+ }
+
+ .comment-author {
+     display: flex;
+     align-items: center;
+     gap: 12px;
+ }
+
+ .comment-avatar {
+     width: 40px;
+     height: 40px;
+     background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+     border-radius: 50%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     color: white;
+     font-weight: 600;
+     font-size: 16px;
+ }
+
+ .comment-author-info h4 {
+     font-size: 14px;
+     font-weight: 600;
+     color: #374151;
+     margin-bottom: 2px;
+ }
+
+ .comment-author-info span {
+     font-size: 12px;
+     color: #94a3b8;
+ }
+
+ .comment-text {
+     font-size: 14px;
+     line-height: 1.6;
+     color: #64748b;
+     margin-bottom: 16px;
+ }
+
+ .comment-actions {
+     display: flex;
+     gap: 12px;
+ }
+
+ .comment-action {
+     display: flex;
+     align-items: center;
+     gap: 4px;
+     padding: 6px 12px;
+     border: 1px solid #e2e8f0;
+     border-radius: 8px;
+     background: white;
+     color: #94a3b8;
+     font-size: 12px;
+     cursor: pointer;
+     transition: all 0.3s ease;
+ }
+
+ .comment-action:hover {
+     border-color: #667eea;
+     color: #667eea;
+ }
+
+ @media (max-width: 768px) {
+
+     .post-header,
+     .post-content,
+     .comments-section {
+         padding: 32px 24px;
+     }
+
+     .post-title {
+         font-size: 28px;
+     }
+
+     .post-meta {
+         flex-direction: column;
+         gap: 16px;
+     }
+
+     .post-actions {
+         flex-wrap: wrap;
+     }
+
+     button.active {
+         background-color: #e0f7fa;
+         font-weight: bold;
+         border-radius: 4px;
+     }
+
+ }

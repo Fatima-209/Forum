@@ -45,21 +45,21 @@ CREATE TABLE IF NOT EXISTS like_dislike (
     post_id INTEGER,
     comment_id INTEGER,
     user_id INTEGER NOT NULL,
+
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
     FOREIGN KEY (post_id) REFERENCES posts(post_id) ON DELETE CASCADE,
     FOREIGN KEY (comment_id) REFERENCES comments(comment_id) ON DELETE CASCADE,
+
+    -- ✅ THIS IS THE KEY ENFORCEMENT
     UNIQUE(user_id, post_id, comment_id),
+
     CHECK (
-        (
-            post_id IS NOT NULL
-            AND comment_id IS NULL
-        )
-        OR (
-            post_id IS NULL
-            AND comment_id IS NOT NULL
-        )
+        (post_id IS NOT NULL AND comment_id IS NULL) OR
+        (post_id IS NULL AND comment_id IS NOT NULL)
     )
 );
+
+
 -- Sessions table
 CREATE TABLE IF NOT EXISTS sessions (
     session_id TEXT PRIMARY KEY,
