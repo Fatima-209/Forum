@@ -13,7 +13,7 @@
 
 <header class="header">
     <div class="header-content">
-        <a href="#" class="logo">
+        <a href="/" class="logo">
             <div class="logo-icon"></div>
             <span class="logo-text">Community Forum</span>
         </a>
@@ -55,29 +55,6 @@
                 </p>
                 {{ end }}
 
-                <div class="quick-stats">
-                    <div class="stat-card">
-                        <div class="stat-icon">📝</div>
-                        <div class="stat-number">12</div>
-                        <div class="stat-label">Your Posts</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">💬</div>
-                        <div class="stat-number">48</div>
-                        <div class="stat-label">Comments</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">❤️</div>
-                        <div class="stat-number">156</div>
-                        <div class="stat-label">Likes Received</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">🏆</div>
-                        <div class="stat-number">8</div>
-                        <div class="stat-label">Achievements</div>
-                    </div>
-                </div>
-
                 <div class="quick-actions">
                     {{ if .LoggedIn }}
                     <a href="/create-post" class="action-btn">✍️ Create New Post</a>
@@ -87,9 +64,6 @@
 
                     <a href="/category" class="action-btn secondary">
                         🔍 Browse Categories
-                    </a>
-                    <a href="/profile" class="action-btn secondary">
-                        👥 My Profile
                     </a>
                 </div>
             </div>
@@ -148,60 +122,9 @@
                         </div>
                         {{ end }}
                     </div>
-
-                    <div class="widget">
-                        <h3 class="widget-title">📈 Your Activity</h3>
-                        <div class="activity-item">
-                            <div class="activity-icon">❤️</div>
-                            <div class="activity-content">
-                                <div class="activity-text">You liked Alex's post</div>
-                                <div class="activity-time">2 hours ago</div>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-icon">💬</div>
-                            <div class="activity-content">
-                                <div class="activity-text">You commented on Sarah's post</div>
-                                <div class="activity-time">4 hours ago</div>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-icon">📝</div>
-                            <div class="activity-content">
-                                <div class="activity-text">You created a new post</div>
-                                <div class="activity-time">1 day ago</div>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-icon">👥</div>
-                            <div class="activity-content">
-                                <div class="activity-text">Emma started following you</div>
-                                <div class="activity-time">2 days ago</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="widget">
-                        <h3 class="widget-title">🎯 Quick Stats</h3>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
-                            <div
-                                style="text-align: center; padding: 16px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05)); border-radius: 12px;">
-                                <div style="font-size: 20px; font-weight: 700; color: #667eea; margin-bottom: 4px;">156
-                                </div>
-                                <div style="font-size: 12px; color: #64748b;">Total Likes</div>
-                            </div>
-                            <div
-                                style="text-align: center; padding: 16px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05)); border-radius: 12px;">
-                                <div style="font-size: 20px; font-weight: 700; color: #667eea; margin-bottom: 4px;">23
-                                </div>
-                                <div style="font-size: 12px; color: #64748b;">Followers</div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
     </section>
-
 </main>
 {{ end }}

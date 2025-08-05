@@ -529,6 +529,24 @@
             max-height: 4.2em;
         }
 
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 24px;
+            background: rgba(255, 255, 255, 0.6);
+            color: #374151;
+            padding: 10px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
         .post-footer {
             display: flex;
             justify-content: space-between;

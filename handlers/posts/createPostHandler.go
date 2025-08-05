@@ -80,8 +80,11 @@ func CreatePostHandler(dbConn *sql.DB) http.HandlerFunc {
 				}
 				err = db.LinkCategoryToPost(dbConn, postID, cid)
 				if err != nil {
+					utils.RenderError(w, http.StatusBadRequest)
+
 					log.Printf("❌ Failed to link category %d to post %d: %v", cid, postID, err)
 				} else {
+
 					log.Printf("✅ Linked category %d to post %d", cid, postID)
 				}
 			}

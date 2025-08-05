@@ -1,4 +1,5 @@
 PRAGMA foreign_keys = ON;
+
 -- Categories table
 CREATE TABLE IF NOT EXISTS categories (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -1,0 +1,95 @@
+{{ define "styles" }}
+<link rel="stylesheet" href="/static/css/home.css">
+{{ end }}
+
+{{ define "content" }}
+
+<div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+</div>
+
+<header class="header">
+    <div class="header-content">
+        <a href="#" class="logo">
+            <div class="logo-icon"></div>
+            <span class="logo-text">Community Forum</span>
+        </a>
+
+        <div class="user-menu">
+            {{ if .Username }}
+            <div class="user-avatar">{{ printf "%c" (index .Username 0) | upper }}</div>
+            {{ else }}
+            <div class="user-avatar">A</div>
+            {{ end }}
+
+            {{ if .LoggedIn }}
+            <a href="/logout" class="logout-btn">🚪 Logout</a>
+            {{ else }}
+            <a href="/login" class="logout-btn">🔐 Login</a>
+            {{ end }}
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="dashboard-content">
+        <div class="container">
+            <div class="dashboard-grid">
+                <div class="main-feed">
+                    <a href="/" class="back-btn">← Back to Home</a>
+
+                    <h2 class="section-title">Posts for {{ .Category.Name }}</h2>
+
+                    {{ range .Posts }}
+                    <article class="post-card">
+                        <div class="post-header">
+                            <div class="post-author">
+                                <div class="author-avatar">{{ printf "%c" (index .Username 0) | upper }}</div>
+                                <div class="author-info">
+                                    <h4>{{ .Username }}</h4>
+                                    <span>{{ .TimeCreated.Format "Jan 2, 2006" }}</span>
+                                </div>
+                            </div>
+
+                            <div class="post-categories">
+                                {{ range .Categories }}
+                                <span class="post-category">{{ .Name }}</span>
+                                {{ end }}
+                            </div>
+                        </div>
+
+                        <h3 class="post-title">{{ .Title }}</h3>
+                        <p class="post-excerpt">{{ .Content }}</p>
+
+                        <div class="post-footer">
+                            <a href="/posts?id={{ .ID }}" class="interact-btn">Join Discussion →</a>
+                        </div>
+                    </article>
+                    {{ else }}
+                    <p>No posts found in this category.</p>
+                    {{ end }}
+                </div>
+
+                <div class="sidebar">
+                    <div class="widget">
+                        <h3 class="widget-title">🔥 Trending Category</h3>
+                        {{ range $index, $cat := .Categories }}
+                        <div class="trending-item">
+                            <div class="trending-number">{{ add $index 1 }}</div>
+                            <div class="trending-content">
+                                <div class="trending-title">{{ $cat.Name }}</div>
+                                <div class="trending-stats">{{ $cat.PostCount }} posts</div>
+                            </div>
+                        </div>
+                        {{ end }}
+                    </div>
+                </div> <!-- End Sidebar -->
+            </div>
+        </div>
+    </section>
+</main>
+
+{{ end }}

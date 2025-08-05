@@ -3,6 +3,7 @@ package posts
 import (
 	"database/sql"
 	"go-forum/db"
+	"go-forum/handlers/utils"
 	"go-forum/sessions"
 	"html/template"
 	"log"
@@ -12,6 +13,10 @@ import (
 
 func HomeHandler(dbConn *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/" {
+			utils.RenderError(w, http.StatusNotFound)
+			return
+		}
 		// ✅ Track session state
 		var loggedIn bool
 		var username string
@@ -29,7 +34,7 @@ func HomeHandler(dbConn *sql.DB) http.HandlerFunc {
 		posts, err := db.GetAllPosts(dbConn)
 		if err != nil {
 			log.Printf("[HomeHandler] Error retrieving posts: %v", err)
-			http.Error(w, "Failed to load posts", http.StatusInternalServerError)
+			utils.RenderError(w, http.StatusInternalServerError)
 			return
 		}
 
@@ -46,6 +51,7 @@ func HomeHandler(dbConn *sql.DB) http.HandlerFunc {
 		for i := range posts {
 			cats, err := db.GetCategoriesByPost(dbConn, posts[i].ID)
 			if err != nil {
+				utils.RenderError(w, http.StatusInternalServerError)
 				log.Printf("❌ Error fetching categories for post ID %d: %v", posts[i].ID, err)
 				continue
 			}
@@ -60,7 +66,7 @@ func HomeHandler(dbConn *sql.DB) http.HandlerFunc {
 		categories, err := db.GetAllCategories(dbConn)
 		if err != nil {
 			log.Printf("[HomeHandler] Error retrieving categories: %v", err)
-			http.Error(w, "Failed to load categories", http.StatusInternalServerError)
+			utils.RenderError(w, http.StatusInternalServerError)
 			return
 		}
 
@@ -83,7 +89,7 @@ func HomeHandler(dbConn *sql.DB) http.HandlerFunc {
 
 		if err != nil {
 			log.Printf("[HomeHandler] Template parsing error: %v", err)
-			http.Error(w, "Template parsing failed", http.StatusInternalServerError)
+			utils.RenderError(w, http.StatusInternalServerError)
 			return
 		}
 
@@ -98,7 +104,8 @@ func HomeHandler(dbConn *sql.DB) http.HandlerFunc {
 
 		if err := tmpl.ExecuteTemplate(w, "base", data); err != nil {
 			log.Printf("[HomeHandler] Template execution error: %v", err)
-			http.Error(w, "Failed to render page", http.StatusInternalServerError)
+			utils.RenderError(w, http.StatusInternalServerError)
+			return
 		}
 	}
 }

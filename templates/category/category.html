@@ -24,38 +24,16 @@
                     </div>
                     <div class="category-info">
                         <h3>{{ .Name }}</h3>
-                        <div class="category-stats">{{ .PostCount }} posts • {{ .CommentCount }} comments</div>
+                        <div class="category-stats">{{ .PostCount }} posts</div>
                     </div>
                 </div>
-
-                <p class="category-description">
-                    {{ if .Description }}
-                    {{ .Description }}
-                    {{ else }}
-                    Category description is currently unavailable
-                    {{ end }}
-                </p>
 
                 <div class="category-meta">
-                    <div class="category-counts">
-                        <span>🔥 Active</span>
-                        <span>👥 {{ .MemberCount }} members</span>
-                    </div>
                     <a href="/category/{{ .ID }}" class="category-link">View Posts →</a>
                 </div>
-
-                {{ if .RecentPosts }}
-                <div class="recent-posts">
-                    <div class="recent-posts-title">Recent Posts</div>
-                    {{ range .RecentPosts }}
-                    <div class="recent-post">
-                        <div class="recent-post-title">{{ .Title }}</div>
-                        <div class="recent-post-time">{{ .TimeAgo }}</div>
-                    </div>
-                    {{ end }}
-                </div>
-                {{ end }}
             </div>
+            {{ end }}
         </div>
+    </div>
 </main>
 {{ end }}

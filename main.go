@@ -6,7 +6,6 @@ import (
 	authHandlers "go-forum/handlers/auth"
 	categoryHandler "go-forum/handlers/category"
 	postHandlers "go-forum/handlers/posts"
-	profileHandler "go-forum/handlers/profile"
 	"go-forum/handlers/utils"
 	"log"
 	"net/http"
@@ -22,39 +21,49 @@ func main() {
 	}
 	defer dbConn.Close()
 
+	// Create new ServeMux
+	mux := http.NewServeMux()
+
 	// =====================
 	//  Public Routes
 	// =====================
-	http.HandleFunc("/", indexHandlers.HomeHandler(dbConn))            // Homepage (view-only)
-	http.HandleFunc("/login", authHandlers.LoginHandler(dbConn))       // Login page
-	http.HandleFunc("/register", authHandlers.RegisterHandler(dbConn)) // Registration form
-	http.HandleFunc("/favicon.ico", func(w http.ResponseWriter, r *http.Request) {
-		http.NotFound(w, r)
-	})
-	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+	mux.HandleFunc("/", indexHandlers.HomeHandler(dbConn))            // Homepage (view-only)
+	mux.HandleFunc("/login", authHandlers.LoginHandler(dbConn))       // Login page
+	mux.HandleFunc("/register", authHandlers.RegisterHandler(dbConn)) // Registration form
+	mux.Handle("/static/", http.StripPrefix("/static/", utils.SecureFileServer(http.Dir("static"))))
 
 	// =====================
 	//  Auth-Protected Routes
 	// =====================
-	http.HandleFunc("/logout", utils.RequireLogin(dbConn, authHandlers.LogoutHandler(dbConn)))
+	mux.HandleFunc("/logout", utils.RequireLogin(dbConn, authHandlers.LogoutHandler(dbConn)))
 
 	// Posts
-	http.HandleFunc("/create-post", utils.RequireLogin(dbConn, postHandlers.CreatePostHandler(dbConn)))
-	http.HandleFunc("/posts", utils.RequireLogin(dbConn, postHandlers.ViewPostHandler(dbConn)))
-	http.HandleFunc("/post/comment", utils.RequireLogin(dbConn, postHandlers.CreateCommentHandler(dbConn)))
+	mux.HandleFunc("/create-post", utils.RequireLogin(dbConn, postHandlers.CreatePostHandler(dbConn)))
+	mux.HandleFunc("/posts", utils.RequireLogin(dbConn, postHandlers.ViewPostHandler(dbConn)))
+	mux.HandleFunc("/post/comment", utils.RequireLogin(dbConn, postHandlers.CreateCommentHandler(dbConn)))
 
 	// Likes/Dislikes
-	http.HandleFunc("/like/post", utils.RequireLogin(dbConn, postHandlers.LikePostHandler(dbConn)))
-	http.HandleFunc("/dislike/post", utils.RequireLogin(dbConn, postHandlers.DislikePostHandler(dbConn)))
-	http.HandleFunc("/like/comment", utils.RequireLogin(dbConn, postHandlers.LikeCommentHandler(dbConn)))
-	http.HandleFunc("/dislike/comment", utils.RequireLogin(dbConn, postHandlers.DislikeCommentHandler(dbConn)))
+	mux.HandleFunc("/like/post", utils.RequireLogin(dbConn, postHandlers.LikePostHandler(dbConn)))
+	mux.HandleFunc("/dislike/post", utils.RequireLogin(dbConn, postHandlers.DislikePostHandler(dbConn)))
+	mux.HandleFunc("/like/comment", utils.RequireLogin(dbConn, postHandlers.LikeCommentHandler(dbConn)))
+	mux.HandleFunc("/dislike/comment", utils.RequireLogin(dbConn, postHandlers.DislikeCommentHandler(dbConn)))
 
-	// Categories (you can make this public if you want guests to view categories)
-	http.HandleFunc("/category", utils.RequireLogin(dbConn, categoryHandler.ShowCategoriesHandler(dbConn)))
+	// Categories
+	mux.HandleFunc("/category", utils.RequireLogin(dbConn, categoryHandler.ShowCategoriesHandler(dbConn)))
+	mux.HandleFunc("/category/", utils.RequireLogin(dbConn, categoryHandler.ShowPostsByCategoryHandler(dbConn)))
 
-	// Profile
-	http.HandleFunc("/profile", utils.RequireLogin(dbConn, profileHandler.ProfileHandler()))
+	// =====================
+	//  Fallback for 404
+	// =====================
+	wrappedMux := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		handler, pattern := mux.Handler(r)
+		if pattern == "" {
+			utils.RenderError(w, http.StatusNotFound)
+			return
+		}
+		handler.ServeHTTP(w, r)
+	})
 
 	log.Println("🚀 Server running at http://localhost:8080/")
-	log.Fatal(http.ListenAndServe(":8080", nil))
+	log.Fatal(http.ListenAndServe(":8080", wrappedMux))
 }
