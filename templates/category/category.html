@@ -3,50 +3,59 @@
 {{ end }}
 
 {{ define "content" }}
-<main class="main-content container">
+<main class="main-content">
     <div class="categories-container">
         <h1 class="page-title">Browse Categories</h1>
         <p class="page-subtitle">Explore different topics and join conversations that interest you</p>
 
         <div class="categories-grid">
-            {{/* Example Static Category Cards — replace with dynamic later */}}
+            {{ range .Categories }}
             <div class="category-card">
                 <div class="category-header">
-                    <div class="category-icon">💻</div>
+                    <div class="category-icon">
+                        {{ if eq .Name "Technology" }}💻
+                        {{ else if eq .Name "Creative Arts" }}🎨
+                        {{ else if eq .Name "Lifestyle" }}🌱
+                        {{ else if eq .Name "Education" }}🎓
+                        {{ else if eq .Name "Gaming" }}🎮
+                        {{ else if eq .Name "Business" }}💼
+                        {{ else }}📂
+                        {{ end }}
+                    </div>
                     <div class="category-info">
-                        <h3>Technology</h3>
-                        <div class="category-stats">2.3K posts • 15K comments</div>
+                        <h3>{{ .Name }}</h3>
+                        <div class="category-stats">{{ .PostCount }} posts • {{ .CommentCount }} comments</div>
                     </div>
                 </div>
+
                 <p class="category-description">
-                    Discuss the latest in tech, programming, AI, and digital innovation. Share your coding experiences and learn from fellow developers.
+                    {{ if .Description }}
+                    {{ .Description }}
+                    {{ else }}
+                    Category description is currently unavailable
+                    {{ end }}
                 </p>
+
                 <div class="category-meta">
                     <div class="category-counts">
-                        <span>📈 Very Active</span>
-                        <span>👥 1.2K members</span>
+                        <span>🔥 Active</span>
+                        <span>👥 {{ .MemberCount }} members</span>
                     </div>
-                    <a href="/categories/technology" class="category-link">View Posts →</a>
+                    <a href="/category/{{ .ID }}" class="category-link">View Posts →</a>
                 </div>
+
+                {{ if .RecentPosts }}
                 <div class="recent-posts">
                     <div class="recent-posts-title">Recent Posts</div>
+                    {{ range .RecentPosts }}
                     <div class="recent-post">
-                        <div class="recent-post-title">The Future of AI in Web Development</div>
-                        <div class="recent-post-time">2h ago</div>
+                        <div class="recent-post-title">{{ .Title }}</div>
+                        <div class="recent-post-time">{{ .TimeAgo }}</div>
                     </div>
-                    <div class="recent-post">
-                        <div class="recent-post-title">React vs Vue: Which to Choose?</div>
-                        <div class="recent-post-time">4h ago</div>
-                    </div>
-                    <div class="recent-post">
-                        <div class="recent-post-title">Scalable APIs with Node.js</div>
-                        <div class="recent-post-time">6h ago</div>
-                    </div>
+                    {{ end }}
                 </div>
+                {{ end }}
             </div>
-
-            {{/* Repeat for each hardcoded category OR later loop through .Categories */}}
         </div>
-    </div>
 </main>
 {{ end }}
