@@ -4,64 +4,52 @@
 
 {{ define "content" }}
 
-    <div class="floating-shapes">
-        <div class="shape"></div>
-        <div class="shape"></div>
-        <div class="shape"></div>
+<div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+</div>
+
+<div class="auth-container">
+    <div class="icon-section">
+        <div class="lock-icon"></div>
+        <h1 class="auth-title">Page Not Found</h1>
+        <p class="auth-subtitle">
+            The page you’re looking for doesn’t exist or may have been moved. Double-check the URL or head back to the
+            homepage.
+        </p>
     </div>
 
-    <div class="auth-container">
-        <div class="icon-section">
-            <div class="lock-icon"></div>
-            <h1 class="auth-title">Access Required</h1>
-            <p class="auth-subtitle">
-                You need to be signed in to access this feature. Join our vibrant community to unlock all the amazing features and connect with fellow members.
-            </p>
-        </div>
-
-        <div class="action-buttons">
-            <a href="/login" class="btn btn-primary">
-                🔑 Sign In to Continue
-            </a>
-            <a href="/register" class="btn btn-secondary">
-                ✨ Create New Account
-            </a>
-        </div>
-
-        <div class="features-section">
-            <div class="features-title">What you can do as a member:</div>
-            <div class="features-list">
-                <div class="feature-item">
-                    <div class="feature-icon">💬</div>
-                    <span>Create and share posts</span>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">❤️</div>
-                    <span>Like and dislike content</span>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">💭</div>
-                    <span>Comment on discussions</span>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">🏷️</div>
-                    <span>Filter posts by categories</span>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">👥</div>
-                    <span>Connect with members</span>
-                </div>
-                <div class="feature-item">
-                    <div class="feature-icon">🎯</div>
-                    <span>Personalized experience</span>
-                </div>
-            </div>
-        </div>
-
-        <a href="/" class="back-link">
-            ← Go back to homepage
+    <div class="action-buttons">
+        <a href="javascript:history.back()" class="btn btn-primary">
+            ⬅️ Go Back
+        </a>
+        <a href="/" class="btn btn-secondary">
+            🏠 Return to Homepage
         </a>
     </div>
+
+    <div class="features-section">
+        <div class="features-title">Need help?</div>
+        <div class="features-list">
+            <div class="feature-item">
+                <div class="feature-icon">🔍</div>
+                <span>Check the link spelling</span>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📚</div>
+                <span>Explore our latest posts</span>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📩</div>
+                <span>Contact support if needed</span>
+            </div>
+        </div>
+    </div>
+
+    <a href="/" class="back-link">
+        ← Go back to homepage
+    </a>
+</div>
+
 {{ end }}
-<!-- This template is for unauthorized access pages, prompting users to log in or register. -->
-<!-- It includes a floating shapes animation, a lock icon, and buttons for signing in or creating

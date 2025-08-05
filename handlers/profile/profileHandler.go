@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"go-forum/handlers/utils"
 	"html/template"
 	"log"
 	"net/http"
@@ -15,7 +16,7 @@ func ProfileHandler() http.HandlerFunc {
 		)
 		if err != nil {
 			log.Printf("Template parsing error: %v", err)
-			http.Error(w, "Failed to load profile page", http.StatusInternalServerError)
+			utils.RenderError(w, http.StatusInternalServerError)
 			return
 		}
 
@@ -25,7 +26,7 @@ func ProfileHandler() http.HandlerFunc {
 		})
 		if err != nil {
 			log.Printf("Template execution error: %v", err)
-			http.Error(w, "Failed to render profile page", http.StatusInternalServerError)
+			utils.RenderError(w, http.StatusInternalServerError)
 		}
 	}
 }

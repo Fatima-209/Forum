@@ -1,0 +1,50 @@
+{{ define "styles" }}
+<link rel="stylesheet" href="/static/css/unauthorized.css">
+{{ end }}
+
+{{ define "content" }}
+
+<div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+</div>
+
+<div class="auth-container">
+    <div class="icon-section">
+        <div class="lock-icon"></div>
+        <h1 class="auth-title">Access Denied</h1>
+        <p class="auth-subtitle">
+            You’re logged in, but you don’t have permission to view this page or perform this action.
+        </p>
+    </div>
+
+    <div class="action-buttons">
+        <a href="javascript:history.back()" class="btn btn-primary">
+            🔙 Go Back
+        </a>
+        <a href="/" class="btn btn-secondary">
+            🏠 Return to Homepage
+        </a>
+    </div>
+
+    <div class="features-section">
+        <div class="features-title">Need access?</div>
+        <div class="features-list">
+            <div class="feature-item">
+                <div class="feature-icon">🛂</div>
+                <span>Make sure you're trying to access your own content</span>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🙋</div>
+                <span>Contact support if you believe this is a mistake</span>
+            </div>
+        </div>
+    </div>
+
+    <a href="/" class="back-link">
+        ← Go back to homepage
+    </a>
+</div>
+
+{{ end }}

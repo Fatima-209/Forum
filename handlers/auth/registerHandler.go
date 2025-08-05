@@ -70,6 +70,12 @@ func RegisterHandler(dbConn *sql.DB) http.HandlerFunc {
 			password := strings.TrimSpace(r.FormValue("password"))
 			confirmPassword := strings.TrimSpace(r.FormValue("confirm_password"))
 
+			valid, msg := utils.ValidateUserInput(username, email)
+			if !valid {
+				http.Error(w, msg, http.StatusBadRequest)
+				return
+			}
+
 			if email == "" || username == "" || password == "" {
 				http.Redirect(w, r, "/register?error=empty", http.StatusSeeOther)
 				return

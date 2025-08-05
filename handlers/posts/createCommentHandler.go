@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 	"go-forum/db"
+	"go-forum/handlers/utils"
 	"go-forum/sessions"
 	"log"
 	"net/http"
@@ -15,7 +16,7 @@ import (
 func CreateCommentHandler(dbConn *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
-			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+			utils.RenderError(w, http.StatusMethodNotAllowed)
 			return
 		}
 
@@ -29,7 +30,7 @@ func CreateCommentHandler(dbConn *sql.DB) http.HandlerFunc {
 			}
 		}
 		if userID == 0 {
-			http.Error(w, "Unauthorized", http.StatusUnauthorized)
+			utils.RenderError(w, http.StatusUnauthorized)
 			return
 		}
 
@@ -39,7 +40,7 @@ func CreateCommentHandler(dbConn *sql.DB) http.HandlerFunc {
 
 		postID, err := strconv.Atoi(postIDStr)
 		if err != nil || content == "" {
-			http.Error(w, "Invalid form input", http.StatusBadRequest)
+			utils.RenderError(w, http.StatusBadRequest)
 			return
 		}
 
@@ -47,7 +48,7 @@ func CreateCommentHandler(dbConn *sql.DB) http.HandlerFunc {
 		err = db.InsertComment(dbConn, postID, userID, content, time.Now())
 		if err != nil {
 			log.Println("❌ Error inserting comment:", err)
-			http.Error(w, "Failed to save comment", http.StatusInternalServerError)
+			utils.RenderError(w, http.StatusInternalServerError)
 			return
 		}
 

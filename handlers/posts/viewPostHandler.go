@@ -3,6 +3,7 @@ package posts
 import (
 	"database/sql"
 	"go-forum/db"
+	"go-forum/handlers/utils"
 	"go-forum/sessions"
 	"html/template"
 	"log"
@@ -20,14 +21,14 @@ func ViewPostHandler(dbConn *sql.DB) http.HandlerFunc {
 
 		postID, err := strconv.Atoi(postIDStr)
 		if err != nil || postIDStr == "" {
-			http.Error(w, "Invalid post ID", http.StatusBadRequest)
+			utils.RenderError(w, http.StatusBadRequest)
 			return
 		}
 
 		post, err := db.GetPostWithDetails(dbConn, postID)
 		if err != nil {
 			log.Println("❌ Error fetching post:", err)
-			http.Error(w, "Post not found", http.StatusNotFound)
+			utils.RenderError(w, http.StatusNotFound)
 			return
 		}
 
@@ -104,14 +105,14 @@ func ViewPostHandler(dbConn *sql.DB) http.HandlerFunc {
 		)
 		if err != nil {
 			log.Println("❌ Template parsing error:", err)
-			http.Error(w, "Template error", http.StatusInternalServerError)
+			utils.RenderError(w, http.StatusInternalServerError)
 			return
 		}
 
 		defer func() {
 			if r := recover(); r != nil {
 				log.Printf("🔥 Template panic: %v", r)
-				http.Error(w, "Template crash", http.StatusInternalServerError)
+				utils.RenderError(w, http.StatusInternalServerError)
 			}
 		}()
 
@@ -121,7 +122,7 @@ func ViewPostHandler(dbConn *sql.DB) http.HandlerFunc {
 		})
 		if err != nil {
 			log.Println("❌ Template execution error:", err)
-			http.Error(w, "Failed to render page", http.StatusInternalServerError)
+			utils.RenderError(w, http.StatusInternalServerError)
 			return
 		}
 	}

@@ -3,6 +3,7 @@ package handlers
 import (
 	"database/sql"
 	"go-forum/db"
+	"go-forum/handlers/utils"
 	"html/template"
 	"log"
 	"net/http"
@@ -15,7 +16,7 @@ func ShowCategoriesHandler(dbConn *sql.DB) http.HandlerFunc {
 		categories, err := db.GetAllCategories(dbConn)
 		if err != nil {
 			log.Printf("Error fetching categories: %v", err)
-			http.Error(w, "Unable to fetch categories", http.StatusInternalServerError)
+			utils.RenderError(w, http.StatusInternalServerError)
 			return
 		}
 
@@ -26,7 +27,7 @@ func ShowCategoriesHandler(dbConn *sql.DB) http.HandlerFunc {
 		)
 		if err != nil {
 			log.Printf("Template parsing error: %v", err)
-			http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+			utils.RenderError(w, http.StatusInternalServerError)
 			return
 		}
 
@@ -37,7 +38,7 @@ func ShowCategoriesHandler(dbConn *sql.DB) http.HandlerFunc {
 		})
 		if err != nil {
 			log.Printf("Template execution error: %v", err)
-			http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+			utils.RenderError(w, http.StatusInternalServerError)
 		}
 	}
 }

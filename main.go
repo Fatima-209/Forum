@@ -7,6 +7,7 @@ import (
 	categoryHandler "go-forum/handlers/category"
 	postHandlers "go-forum/handlers/posts"
 	profileHandler "go-forum/handlers/profile"
+	"go-forum/handlers/utils"
 	"log"
 	"net/http"
 
@@ -22,50 +23,37 @@ func main() {
 	defer dbConn.Close()
 
 	// =====================
-	//  Auth Routes
+	//  Public Routes
 	// =====================
+	http.HandleFunc("/", indexHandlers.HomeHandler(dbConn))            // Homepage (view-only)
 	http.HandleFunc("/login", authHandlers.LoginHandler(dbConn))       // Login page
 	http.HandleFunc("/register", authHandlers.RegisterHandler(dbConn)) // Registration form
-	http.HandleFunc("/logout", authHandlers.LogoutHandler(dbConn))     // Logout handler
-
-	// =====================
-	//  Post Creation
-	// =====================
-	http.HandleFunc("/create-post", postHandlers.CreatePostHandler(dbConn))
-
-	// =====================
-	//  Browse Categories
-	// =====================
-	http.HandleFunc("/category", categoryHandler.ShowCategoriesHandler(dbConn)) // Show all categories
-
-	// =====================
-	//  Profile & User Info
-	// =====================
-	http.HandleFunc("/profile", profileHandler.ProfileHandler()) // User profile page
-
-	// =====================
-	//  Post Viewing & Listing
-	// =====================
-	http.HandleFunc("/posts", postHandlers.ViewPostHandler(dbConn))
-	http.HandleFunc("/post/comment", postHandlers.CreateCommentHandler(dbConn)) // POST: add comment
-	http.HandleFunc("/like/post", postHandlers.LikePostHandler(dbConn))
-	http.HandleFunc("/dislike/post", postHandlers.DislikePostHandler(dbConn))
-	http.HandleFunc("/like/comment", postHandlers.LikeCommentHandler(dbConn))
-	http.HandleFunc("/dislike/comment", postHandlers.DislikeCommentHandler(dbConn))
-
-	// =====================
-	// Static Files
-	// =====================
-	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
-
-	// Prevent 404 error for /favicon.ico
 	http.HandleFunc("/favicon.ico", func(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 	})
+	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+
 	// =====================
-	//  Home Page
+	//  Auth-Protected Routes
 	// =====================
-	http.HandleFunc("/", indexHandlers.HomeHandler(dbConn)) // GET: all posts
+	http.HandleFunc("/logout", utils.RequireLogin(dbConn, authHandlers.LogoutHandler(dbConn)))
+
+	// Posts
+	http.HandleFunc("/create-post", utils.RequireLogin(dbConn, postHandlers.CreatePostHandler(dbConn)))
+	http.HandleFunc("/posts", utils.RequireLogin(dbConn, postHandlers.ViewPostHandler(dbConn)))
+	http.HandleFunc("/post/comment", utils.RequireLogin(dbConn, postHandlers.CreateCommentHandler(dbConn)))
+
+	// Likes/Dislikes
+	http.HandleFunc("/like/post", utils.RequireLogin(dbConn, postHandlers.LikePostHandler(dbConn)))
+	http.HandleFunc("/dislike/post", utils.RequireLogin(dbConn, postHandlers.DislikePostHandler(dbConn)))
+	http.HandleFunc("/like/comment", utils.RequireLogin(dbConn, postHandlers.LikeCommentHandler(dbConn)))
+	http.HandleFunc("/dislike/comment", utils.RequireLogin(dbConn, postHandlers.DislikeCommentHandler(dbConn)))
+
+	// Categories (you can make this public if you want guests to view categories)
+	http.HandleFunc("/category", utils.RequireLogin(dbConn, categoryHandler.ShowCategoriesHandler(dbConn)))
+
+	// Profile
+	http.HandleFunc("/profile", utils.RequireLogin(dbConn, profileHandler.ProfileHandler()))
 
 	log.Println("🚀 Server running at http://localhost:8080/")
 	log.Fatal(http.ListenAndServe(":8080", nil))

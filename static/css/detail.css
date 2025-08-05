@@ -289,13 +289,6 @@
      border-bottom: 1px solid #f1f5f9;
  }
 
- .post-text {
-     font-size: 16px;
-     line-height: 1.7;
-     color: #374151;
-     margin-bottom: 32px;
- }
-
  .post-actions {
      display: flex;
      gap: 16px;
@@ -451,11 +444,20 @@
      color: #94a3b8;
  }
 
+ /* Fix post content overflow */
+ .post-text p {
+     word-wrap: break-word;
+     overflow-wrap: break-word;
+     word-break: break-word;
+     white-space: normal;
+ }
+
+ /* Fix comment content overflow */
  .comment-text {
-     font-size: 14px;
-     line-height: 1.6;
-     color: #64748b;
-     margin-bottom: 16px;
+     word-wrap: break-word;
+     overflow-wrap: break-word;
+     word-break: break-word;
+     white-space: normal;
  }
 
  .comment-actions {
