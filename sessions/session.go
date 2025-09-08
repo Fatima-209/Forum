@@ -10,7 +10,7 @@ import (
 
 // CreateSession creates a new session for a user and stores it in the DB
 func CreateSession(db *sql.DB, userID int) (string, error) {
-    // Delete any old sessions for this user
+    // Delete any old sessions for this user, only one active session
     _, err := db.Exec(`DELETE FROM sessions WHERE user_id = ?`, userID)
     if err != nil {
         return "", err
