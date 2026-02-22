@@ -9,7 +9,6 @@ import (
 	"log"
 	"net/http"
 	"strings"
-
 	"golang.org/x/crypto/bcrypt"
 )
 
